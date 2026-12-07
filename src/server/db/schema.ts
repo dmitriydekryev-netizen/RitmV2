@@ -778,3 +778,38 @@ export const webauthnCredentials = pgTable("webauthn_credentials", {
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   lastUsedAt: timestamp("last_used_at", { withTimezone: true }),
 });
+
+/* ===================== AI assistant (Arena) ===================== */
+
+export const aiChats = pgTable("ai_chats", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  userId: uuid("user_id")
+    .notNull()
+    .references(() => users.id, { onDelete: "cascade" }),
+  title: text("title").notNull().default("Новый чат"),
+  mode: text("mode").notNull().default("chat"),
+  model: text("model"),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+export const aiMessages = pgTable("ai_messages", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  chatId: uuid("chat_id")
+    .notNull()
+    .references(() => aiChats.id, { onDelete: "cascade" }),
+  role: text("role").notNull(),
+  content: text("content").notNull().default(""),
+  toolName: text("tool_name"),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+export const aiConfig = pgTable("ai_config", {
+  id: text("id").primaryKey().default("default"),
+  provider: text("provider").notNull().default("arena"),
+  baseUrl: text("base_url").notNull().default("https://api.arena.ai/v1"),
+  apiKeyEnc: text("api_key_enc"),
+  model: text("model"),
+  updatedBy: uuid("updated_by"),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+});

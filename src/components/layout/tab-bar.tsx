@@ -17,6 +17,7 @@ import {
   Megaphone,
   MoreHorizontal,
   Settings,
+  Sparkles,
   Users,
   UserRound,
   X,
@@ -37,10 +38,11 @@ const TABS: TabItem[] = [
   { href: "/overview", labelKey: "tab.home", icon: Home },
   { href: "/news", labelKey: "tab.news", icon: Megaphone },
   { href: "/wiki", labelKey: "tab.wiki", icon: BookOpen, module: "wiki" },
-  { href: "/boards", labelKey: "tab.boards", icon: LayoutGrid, module: "boards" },
+  { href: "/assistant", labelKey: "tab.arena", icon: Sparkles },
 ];
 
 const MORE_ITEMS: { href: string; labelKey: string; icon: LucideIcon; module?: AccessModule }[] = [
+  { href: "/boards", labelKey: "tab.boards", icon: LayoutGrid, module: "boards" },
   { href: "/projects", labelKey: "nav.projects", icon: FolderKanban, module: "projects" },
   { href: "/monitoring", labelKey: "nav.monitoring", icon: Globe, module: "monitoring" },
   { href: "/team", labelKey: "nav.team", icon: Users, module: "team" },

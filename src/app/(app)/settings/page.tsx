@@ -12,6 +12,7 @@ import { Separator } from "@/components/ui/primitives";
 import { useToast } from "@/components/ui/toast";
 import { useTheme } from "@/components/theme-provider";
 import { useLang, tr } from "@/lib/i18n";
+import { AiConfigCard } from "@/components/assistant/ai-config-card";
 import { useApi } from "@/hooks/use-api";
 import { api } from "@/lib/api";
 import { cn } from "@/lib/utils";
@@ -299,10 +300,13 @@ export default function SettingsPage() {
           </SectionCard>
         )}
 
+        {/* AI assistant (Arena) */}
+        <AiConfigCard />
+
         {/* Account shortcut */}
         <SectionCard
           icon={User}
-          title="Account"
+          title={t("settings.account")}
           description={tr("a.d6a6662de0")}
         >
           <Button asChild variant="secondary">
