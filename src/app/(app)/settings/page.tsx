@@ -102,7 +102,7 @@ export default function SettingsPage() {
       await api.patch("/api/profile", { telegramChatId });
       toast.success(t("settings.saved"));
     } catch (err) {
-      toast.error("Could not save settings", err instanceof Error ? err.message : undefined);
+      toast.error(tr("a.95fc952eb3"), err instanceof Error ? err.message : undefined);
     } finally {
       setSaving(false);
     }
@@ -114,7 +114,7 @@ export default function SettingsPage() {
       await api.put("/api/settings", appSettings);
       toast.success(tr("a.55238c6d8f"));
     } catch (err) {
-      toast.error("Could not save application settings", err instanceof Error ? err.message : undefined);
+      toast.error(tr("a.bad2b01ef6"), err instanceof Error ? err.message : undefined);
     } finally {
       setSavingApp(false);
     }

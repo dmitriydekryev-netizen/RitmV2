@@ -31,6 +31,24 @@ for pat in ["src/app/**/*.tsx", "src/components/**/*.tsx"]:
 targets.discard("src/app/layout.tsx")
 
 auto_en, auto_ru = {}, {}
+# Baseline: keep keys from a previous run (their literals are already migrated).
+try:
+    prev = open("src/lib/i18n/auto.ts", encoding="utf-8").read()
+    prev = prev.split("export const autoRu")[0]
+    for k, v in re.findall(r'"(a\.[0-9a-f]+)": "((?:[^"\\]|\\.)*)"', prev):
+        try:
+            auto_en[k] = __import__("json").loads('"' + v + '"')
+        except Exception:
+            pass
+    prev_src = open("src/lib/i18n/auto.ts", encoding="utf-8").read()
+    prev_ru_part = prev_src.split("export const autoRu")[1]
+    for k, v in re.findall(r'"(a\.[0-9a-f]+)": "((?:[^"\\]|\\.)*)"', prev_ru_part):
+        try:
+            auto_ru[k] = __import__("json").loads('"' + v + '"')
+        except Exception:
+            pass
+except FileNotFoundError:
+    pass
 total = 0
 for f in sorted(targets):
     src = open(f, encoding="utf-8").read()

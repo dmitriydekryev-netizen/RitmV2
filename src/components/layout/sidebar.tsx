@@ -12,13 +12,14 @@ import {
   Globe,
   LayoutDashboard,
   LayoutGrid,
+  Megaphone,
   Settings,
   Users,
   X,
   type LucideIcon,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { useLang } from "@/lib/i18n";
+import { useLang, tr } from "@/lib/i18n";
 import type { AccessModule, MeDto } from "@/lib/types";
 
 interface NavItem {
@@ -32,6 +33,7 @@ const NAV_ITEMS: NavItem[] = [
   { href: "/overview", labelKey: "nav.overview", icon: LayoutDashboard },
   { href: "/projects", labelKey: "nav.projects", icon: FolderKanban, module: "projects" },
   { href: "/boards", labelKey: "nav.boards", icon: LayoutGrid, module: "boards" },
+  { href: "/news", labelKey: "tab.news", icon: Megaphone },
   { href: "/monitoring", labelKey: "nav.monitoring", icon: Globe, module: "monitoring" },
   { href: "/wiki", labelKey: "nav.wiki", icon: BookOpen, module: "wiki" },
   { href: "/team", labelKey: "nav.team", icon: Users, module: "team" },
@@ -199,7 +201,7 @@ export function MobileMenu({
               <button
                 onClick={onClose}
                 className="rounded-lg p-1.5 text-text-tertiary hover:bg-surface-2 hover:text-text"
-                aria-label="Close menu"
+                aria-label={tr("a.68f18f6b55")}
               >
                 <X className="size-5" />
               </button>

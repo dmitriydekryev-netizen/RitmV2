@@ -20,6 +20,7 @@ import { Input } from "@/components/ui/input";
 import { useToast } from "@/components/ui/toast";
 import { useTheme } from "@/components/theme-provider";
 import { useLang } from "@/lib/i18n";
+import { BiometricLogin } from "@/components/auth/biometric-login";
 import { api, ApiRequestError } from "@/lib/api";
 
 export default function LoginPage() {
@@ -178,6 +179,7 @@ export default function LoginPage() {
               {loading ? t("login.signingIn") : t("login.signIn")}
               {!loading && <ArrowRight className="size-4" />}
             </Button>
+            <BiometricLogin />
           </form>
         </div>
 

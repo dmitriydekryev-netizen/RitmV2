@@ -161,7 +161,7 @@ export default function NotificationsPage() {
                         <button
                           onClick={() => void markRead(n.id)}
                           className="mt-1 rounded-md p-1.5 text-text-tertiary opacity-0 transition-opacity hover:bg-surface-2 hover:text-text group-hover:opacity-100"
-                          title="Mark as read"
+                          title={tr("a.58111686a3")}
                         >
                           <Check className="size-4" />
                         </button>

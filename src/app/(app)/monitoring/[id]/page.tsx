@@ -236,7 +236,7 @@ export default function MonitorDetailPage() {
               </div>
             ) : (
               <p className="text-[0.8125rem] text-text-tertiary">
-                {monitor.checkSsl ? "No SSL data yet — waiting for the first check." : tr("a.0efd83da28")}
+                {monitor.checkSsl ? tr("a.4a975b4876") : tr("a.0efd83da28")}
               </p>
             )}
           </div>

@@ -89,7 +89,7 @@ export default function BoardPage() {
       await api.delete(`/api/columns/${columnId}`);
       void boardApi.refetch();
     } catch (err) {
-      toast.error("Could not delete the column", err instanceof Error ? err.message : undefined);
+      toast.error(tr("a.354d66e074"), err instanceof Error ? err.message : undefined);
     }
   }
 
@@ -109,7 +109,7 @@ export default function BoardPage() {
       setEditOpen(false);
       void boardApi.refetch();
     } catch (err) {
-      toast.error("Could not update the board", err instanceof Error ? err.message : undefined);
+      toast.error(tr("a.a83bff3931"), err instanceof Error ? err.message : undefined);
     }
   }
 
@@ -121,7 +121,7 @@ export default function BoardPage() {
       toast.success(tr("a.b58391558c"));
       router.replace("/boards");
     } catch (err) {
-      toast.error("Could not delete the board", err instanceof Error ? err.message : undefined);
+      toast.error(tr("a.a17f5081cd"), err instanceof Error ? err.message : undefined);
       setDeleteLoading(false);
     }
   }

@@ -103,7 +103,7 @@ export default function TeamPage() {
       toast.success(tr("a.057ba3bfd3"), tr("a.f6b6b50d44"));
       void invitesApi.refetch();
     } catch (err) {
-      toast.error("Could not create the invitation", err instanceof Error ? err.message : undefined);
+      toast.error(tr("a.39c5532d2e"), err instanceof Error ? err.message : undefined);
     } finally {
       setInviteSaving(false);
     }
@@ -115,7 +115,7 @@ export default function TeamPage() {
       toast.success(tr("a.93589b95d2"));
       void teamApi.refetch();
     } catch (err) {
-      toast.error("Could not update the role", err instanceof Error ? err.message : undefined);
+      toast.error(tr("a.f50ee5d9a3"), err instanceof Error ? err.message : undefined);
     }
   }
 
@@ -126,7 +126,7 @@ export default function TeamPage() {
       toast.success(next === "blocked" ? tr("a.0a69b6ed4d") : tr("a.1d710cddfe"));
       void teamApi.refetch();
     } catch (err) {
-      toast.error("Could not update the status", err instanceof Error ? err.message : undefined);
+      toast.error(tr("a.e2a45d1943"), err instanceof Error ? err.message : undefined);
     }
   }
 
@@ -144,7 +144,7 @@ export default function TeamPage() {
       setPermUser(null);
       void teamApi.refetch();
     } catch (err) {
-      toast.error("Could not update permissions", err instanceof Error ? err.message : undefined);
+      toast.error(tr("a.0c84ac6a34"), err instanceof Error ? err.message : undefined);
     } finally {
       setPermSaving(false);
     }
@@ -159,7 +159,7 @@ export default function TeamPage() {
       setDeleting(null);
       void teamApi.refetch();
     } catch (err) {
-      toast.error("Could not delete the user", err instanceof Error ? err.message : undefined);
+      toast.error(tr("a.f1e771903a"), err instanceof Error ? err.message : undefined);
     } finally {
       setDeleteLoading(false);
     }
@@ -173,7 +173,7 @@ export default function TeamPage() {
       setRevokingInvite(null);
       void invitesApi.refetch();
     } catch (err) {
-      toast.error("Could not revoke the invitation", err instanceof Error ? err.message : undefined);
+      toast.error(tr("a.8af484609f"), err instanceof Error ? err.message : undefined);
     }
   }
 

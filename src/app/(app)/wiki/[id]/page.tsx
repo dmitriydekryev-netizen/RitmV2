@@ -94,7 +94,7 @@ export default function WikiDetailPage() {
       setEditing(false);
       void refetch();
     } catch (err) {
-      toast.error("Could not save the page", err instanceof Error ? err.message : undefined);
+      toast.error(tr("a.61af11b42c"), err instanceof Error ? err.message : undefined);
     } finally {
       setSaving(false);
     }
@@ -118,7 +118,7 @@ export default function WikiDetailPage() {
       toast.success(tr("a.8372d85a5d"));
       router.replace("/wiki");
     } catch (err) {
-      toast.error("Could not delete the page", err instanceof Error ? err.message : undefined);
+      toast.error(tr("a.7b584be53f"), err instanceof Error ? err.message : undefined);
       setDeleteLoading(false);
     }
   }

@@ -198,7 +198,7 @@ function MonitorDialog({
       onOpenChange(false);
       onSaved();
     } catch (err) {
-      toast.error("Could not save the monitor", err instanceof Error ? err.message : undefined);
+      toast.error(tr("a.6a14c276f1"), err instanceof Error ? err.message : undefined);
     } finally {
       setSaving(false);
     }
@@ -304,7 +304,7 @@ export default function MonitoringPage() {
       toast.success(m.enabled ? tr("a.dcd458367d") : tr("a.3aeefc7e89"));
       void refetch();
     } catch (err) {
-      toast.error("Could not update the monitor", err instanceof Error ? err.message : undefined);
+      toast.error(tr("a.761efbd7b4"), err instanceof Error ? err.message : undefined);
     }
   }
 
@@ -327,7 +327,7 @@ export default function MonitoringPage() {
       setDeleting(null);
       void refetch();
     } catch (err) {
-      toast.error("Could not delete the monitor", err instanceof Error ? err.message : undefined);
+      toast.error(tr("a.ae8faf7f2b"), err instanceof Error ? err.message : undefined);
     } finally {
       setDeleteLoading(false);
     }

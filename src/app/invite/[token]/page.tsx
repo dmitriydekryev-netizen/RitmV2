@@ -66,7 +66,7 @@ export default function AcceptInvitePage() {
       router.replace("/overview");
       router.refresh();
     } catch (err) {
-      toast.error("Could not accept the invitation", err instanceof ApiRequestError ? err.message : undefined);
+      toast.error(tr("a.2650820b23"), err instanceof ApiRequestError ? err.message : undefined);
     } finally {
       setSubmitting(false);
     }
@@ -99,7 +99,7 @@ export default function AcceptInvitePage() {
 
         <div className="card p-7 shadow-[var(--shadow-lg)]">
           {loading ? (
-            <p className="py-8 text-center text-[0.8125rem] text-text-tertiary">Validating the invitation…</p>
+            <p className="py-8 text-center text-[0.8125rem] text-text-tertiary">{tr("a.8ea9a3cb3f")}</p>
           ) : error || !invite ? (
             <div className="flex flex-col items-center gap-3 py-6 text-center">
               <span className="flex size-11 items-center justify-center rounded-full bg-danger-soft">
@@ -111,7 +111,7 @@ export default function AcceptInvitePage() {
           ) : (
             <form onSubmit={accept} className="flex flex-col gap-4">
               <div className="rounded-[9px] bg-surface-2 px-3.5 py-2.5">
-                <p className="text-[0.6875rem] font-medium uppercase tracking-wider text-text-tertiary">Your login</p>
+                <p className="text-[0.6875rem] font-medium uppercase tracking-wider text-text-tertiary">{tr("a.1d55b7898d")}</p>
                 <p className="mt-0.5 text-[0.9375rem] font-semibold text-text">@{invite.login}</p>
                 {invite.email && <p className="text-[0.75rem] text-text-secondary">{invite.email}</p>}
               </div>
@@ -127,7 +127,7 @@ export default function AcceptInvitePage() {
               <div className="flex flex-col gap-1.5">
                 <label className="text-[0.8125rem] font-medium">{tr("a.dc647eb65e")}</label>
                 <Input type="password" value={password} onChange={(e) => setPassword(e.target.value)} icon={<Lock />} required minLength={10} />
-                <p className="text-[0.6875rem] text-text-tertiary">At least 10 characters with letters and digits.</p>
+                <p className="text-[0.6875rem] text-text-tertiary">{tr("a.fa70059bf2")}</p>
               </div>
               <div className="flex flex-col gap-1.5">
                 <label className="text-[0.8125rem] font-medium">{tr("a.c1379f85e8")}</label>

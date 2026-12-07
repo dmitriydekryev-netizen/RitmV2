@@ -67,7 +67,7 @@ export default function ProfilePage() {
       toast.success(tr("a.9d3aff6bea"));
       void meApi.refetch();
     } catch (err) {
-      toast.error("Could not update the profile", err instanceof Error ? err.message : undefined);
+      toast.error(tr("a.9f8b124029"), err instanceof Error ? err.message : undefined);
     } finally {
       setSavingProfile(false);
     }
@@ -107,7 +107,7 @@ export default function ProfilePage() {
       toast.success(tr("a.b85001fe45"));
       void meApi.refetch();
     } catch (err) {
-      toast.error("Could not upload the avatar", err instanceof Error ? err.message : undefined);
+      toast.error(tr("a.416c8f2916"), err instanceof Error ? err.message : undefined);
     }
   }
 
@@ -118,7 +118,7 @@ export default function ProfilePage() {
       setRevoking(null);
       void sessionsApi.refetch();
     } catch (err) {
-      toast.error("Could not revoke the session", err instanceof Error ? err.message : undefined);
+      toast.error(tr("a.3a198c6a1d"), err instanceof Error ? err.message : undefined);
     }
   }
 
@@ -129,7 +129,7 @@ export default function ProfilePage() {
       setRevokeAllOpen(false);
       void sessionsApi.refetch();
     } catch (err) {
-      toast.error("Could not revoke sessions", err instanceof Error ? err.message : undefined);
+      toast.error(tr("a.05be794713"), err instanceof Error ? err.message : undefined);
     }
   }
 
@@ -224,7 +224,7 @@ export default function ProfilePage() {
                 <KeyRound className="size-4.5 text-accent" strokeWidth={1.9} />
               </span>
               <div>
-                <p className="text-[0.9375rem] font-semibold text-text">Change password</p>
+                <p className="text-[0.9375rem] font-semibold text-text">{tr("a.0b39c5aca1")}</p>
                 <p className="mt-0.5 text-[0.8125rem] text-text-secondary">
                   Use at least 10 characters with letters and digits.
                 </p>
@@ -246,8 +246,7 @@ export default function ProfilePage() {
             </div>
             <div className="mt-4 flex justify-end">
               <Button loading={savingPw} disabled={!pw.current || !pw.next || !pw.confirm} onClick={() => void changePassword()}>
-                <ShieldCheck /> Change password
-              </Button>
+                <ShieldCheck />{tr("a.0b39c5aca1")}</Button>
             </div>
           </div>
 
@@ -275,7 +274,7 @@ export default function ProfilePage() {
         <div className="card h-fit p-6">
           <div className="mb-4 flex items-center justify-between">
             <div>
-              <p className="text-[0.9375rem] font-semibold text-text">Active sessions</p>
+              <p className="text-[0.9375rem] font-semibold text-text">{tr("a.612ffae0b1")}</p>
               <p className="mt-0.5 text-[0.75rem] text-text-secondary">{tr("a.751416b175")}</p>
             </div>
             <Button variant="ghost" size="sm" className="text-danger hover:bg-danger-soft" onClick={() => setRevokeAllOpen(true)}>

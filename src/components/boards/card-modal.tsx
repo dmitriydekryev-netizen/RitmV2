@@ -130,7 +130,7 @@ export function CardModal({
       onChanged();
       if (!patch) toast.success(tr("a.abf95a8778"));
     } catch (err) {
-      toast.error("Could not save the task", err instanceof Error ? err.message : undefined);
+      toast.error(tr("a.df0d976078"), err instanceof Error ? err.message : undefined);
     } finally {
       setSavingDetails(false);
     }
@@ -146,7 +146,7 @@ export function CardModal({
       await load();
       onChanged();
     } catch (err) {
-      toast.error("Could not update assignees", err instanceof Error ? err.message : undefined);
+      toast.error(tr("a.c16ca41b83"), err instanceof Error ? err.message : undefined);
     }
   }
 
@@ -158,7 +158,7 @@ export function CardModal({
       await api.patch(`/api/cards/${card.id}`, { labelIds: next });
       await load();
     } catch (err) {
-      toast.error("Could not update labels", err instanceof Error ? err.message : undefined);
+      toast.error(tr("a.338d8e98eb"), err instanceof Error ? err.message : undefined);
     }
   }
 
@@ -258,7 +258,7 @@ export function CardModal({
       toast.success(tr("a.1e9721aa6e"));
       await load();
     } catch (err) {
-      toast.error("Could not upload the file", err instanceof Error ? err.message : undefined);
+      toast.error(tr("a.2a1d7e2830"), err instanceof Error ? err.message : undefined);
     }
   }
 
@@ -280,7 +280,7 @@ export function CardModal({
       onClose();
       onChanged();
     } catch (err) {
-      toast.error("Could not delete the task", err instanceof Error ? err.message : undefined);
+      toast.error(tr("a.52947e57dc"), err instanceof Error ? err.message : undefined);
     }
   }
 
@@ -614,7 +614,7 @@ export function CardModal({
               {/* Footer meta */}
               <div className="flex items-center justify-between border-t border-border pt-3 text-[0.6875rem] text-text-tertiary">
                 <span>
-                  Created {formatDateTime(card.createdAt)} by {card.boardName ? "a teammate" : ""}
+                  Created {formatDateTime(card.createdAt)} by {card.boardName ? tr("a.b191da3eb7") : ""}
                 </span>
                 {canManage && (
                   <Button variant="ghost" size="sm" className="text-danger hover:bg-danger-soft" onClick={() => void deleteCard()}>

@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
 import { Sidebar, SidebarRail, MobileMenu } from "./sidebar";
 import { Header } from "./header";
+import { TabBar } from "./tab-bar";
 import { useLang } from "@/lib/i18n";
 import type { MeDto } from "@/lib/types";
 
@@ -30,7 +31,7 @@ export function AppShell({ me, children }: { me: MeDto; children: React.ReactNod
       <MobileMenu open={mobileOpen} onClose={() => setMobileOpen(false)} me={me} />
       <div className="flex min-h-screen flex-col md:pl-[72px] lg:pl-[248px]">
         <Header me={me} onOpenMobileMenu={() => setMobileOpen(true)} />
-        <main className="flex-1 px-4 pb-16 pt-6 md:px-8 md:pt-8">
+        <main className="flex-1 px-4 pb-24 pt-6 md:px-8 md:pb-16 md:pt-8">
           <motion.div
             key={pathname}
             initial={{ opacity: 0, y: 8 }}
@@ -42,6 +43,7 @@ export function AppShell({ me, children }: { me: MeDto; children: React.ReactNod
           </motion.div>
         </main>
       </div>
+      <TabBar me={me} />
     </div>
   );
 }

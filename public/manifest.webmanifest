@@ -1,0 +1,27 @@
+{
+  "name": "Home Ritm — рабочее пространство",
+  "short_name": "Home Ritm",
+  "description": "Внутренняя рабочая платформа: проекты, доски, мониторинг и база знаний",
+  "start_url": "/overview",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0c0c0e",
+  "theme_color": "#d92c38",
+  "lang": "ru",
+  "categories": ["productivity", "business"],
+  "icons": [
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

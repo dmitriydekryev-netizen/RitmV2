@@ -163,7 +163,7 @@ function ProjectDialog({
       onOpenChange(false);
       onSaved();
     } catch (err) {
-      toast.error("Could not save the project", err instanceof Error ? err.message : undefined);
+      toast.error(tr("a.7d934c3009"), err instanceof Error ? err.message : undefined);
     } finally {
       setSaving(false);
     }
@@ -268,7 +268,7 @@ export default function ProjectsPage() {
       toast.success(p.status === "archived" ? tr("a.0f3f677fe9") : tr("a.0f8b102baa"));
       void refetch();
     } catch (err) {
-      toast.error("Could not archive the project", err instanceof Error ? err.message : undefined);
+      toast.error(tr("a.af8cfe2bbd"), err instanceof Error ? err.message : undefined);
     }
   }
 
@@ -281,7 +281,7 @@ export default function ProjectsPage() {
       setDeleting(null);
       void refetch();
     } catch (err) {
-      toast.error("Could not delete the project", err instanceof Error ? err.message : undefined);
+      toast.error(tr("a.49b01fffe6"), err instanceof Error ? err.message : undefined);
     } finally {
       setDeleteLoading(false);
     }
@@ -291,7 +291,7 @@ export default function ProjectsPage() {
     <>
       <PageHeader
         title="Projects"
-        description="Plan, track and deliver team projects."
+        description={tr("a.813d59518a")}
         actions={
           <Button onClick={() => { setEditing(null); setDialogOpen(true); }}>
             <Plus /> New project

@@ -61,7 +61,7 @@ export default function WikiPage() {
       setCreateOpen(false);
       router.push(`/wiki/${res.page.id}`);
     } catch (err) {
-      toast.error("Could not create the page", err instanceof Error ? err.message : undefined);
+      toast.error(tr("a.a9bf3f4636"), err instanceof Error ? err.message : undefined);
     } finally {
       setSaving(false);
     }

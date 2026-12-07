@@ -83,7 +83,7 @@ export default function ProjectDetailPage() {
       setEditOpen(false);
       void refetch();
     } catch (err) {
-      toast.error("Could not save changes", err instanceof Error ? err.message : undefined);
+      toast.error(tr("a.a5a3c585fb"), err instanceof Error ? err.message : undefined);
     } finally {
       setSaving(false);
     }
@@ -97,7 +97,7 @@ export default function ProjectDetailPage() {
       toast.success(tr("a.7d8d5b1086"));
       router.replace("/projects");
     } catch (err) {
-      toast.error("Could not delete the project", err instanceof Error ? err.message : undefined);
+      toast.error(tr("a.49b01fffe6"), err instanceof Error ? err.message : undefined);
       setDeleteLoading(false);
     }
   }
@@ -110,7 +110,7 @@ export default function ProjectDetailPage() {
       setAddMemberOpen(false);
       void refetch();
     } catch (err) {
-      toast.error("Could not add the member", err instanceof Error ? err.message : undefined);
+      toast.error(tr("a.10dba00e8c"), err instanceof Error ? err.message : undefined);
     }
   }
 
@@ -121,7 +121,7 @@ export default function ProjectDetailPage() {
       toast.success(tr("a.ceab49c178"));
       void refetch();
     } catch (err) {
-      toast.error("Could not remove the member", err instanceof Error ? err.message : undefined);
+      toast.error(tr("a.b8bce9a4e3"), err instanceof Error ? err.message : undefined);
     }
   }
 

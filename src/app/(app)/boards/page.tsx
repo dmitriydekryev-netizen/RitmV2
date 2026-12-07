@@ -135,7 +135,7 @@ export default function BoardsPage() {
       setDialogOpen(false);
       void boardsApi.refetch();
     } catch (err) {
-      toast.error("Could not save the board", err instanceof Error ? err.message : undefined);
+      toast.error(tr("a.8419536986"), err instanceof Error ? err.message : undefined);
     } finally {
       setSaving(false);
     }
@@ -147,7 +147,7 @@ export default function BoardsPage() {
       toast.success(b.archivedAt ? tr("a.3f06b77551") : tr("a.d419f51c16"));
       void boardsApi.refetch();
     } catch (err) {
-      toast.error("Could not archive the board", err instanceof Error ? err.message : undefined);
+      toast.error(tr("a.6296dcb3d3"), err instanceof Error ? err.message : undefined);
     }
   }
 
@@ -160,7 +160,7 @@ export default function BoardsPage() {
       setDeleting(null);
       void boardsApi.refetch();
     } catch (err) {
-      toast.error("Could not delete the board", err instanceof Error ? err.message : undefined);
+      toast.error(tr("a.a17f5081cd"), err instanceof Error ? err.message : undefined);
     } finally {
       setDeleteLoading(false);
     }
@@ -182,7 +182,7 @@ export default function BoardsPage() {
       setTaskDialogOpen(false);
       router.push(`/boards/${taskForm.boardId}?card=${res.card.id}`);
     } catch (err) {
-      toast.error("Could not create the task", err instanceof Error ? err.message : undefined);
+      toast.error(tr("a.b043075876"), err instanceof Error ? err.message : undefined);
     } finally {
       setTaskSaving(false);
     }
