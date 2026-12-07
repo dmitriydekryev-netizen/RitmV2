@@ -66,18 +66,19 @@ export function decryptSecret(value: string): string {
 
 /** Arena AI API is the primary provider; env overrides DB settings. */
 export async function getAiConfig(): Promise<ResolvedAiConfig> {
-  const envKey = process.env.ARENA_API_KEY || process.env.AI_API_KEY || process.env.OPENAI_API_KEY || "";
+  const arenaKey = process.env.ARENA_API_KEY || "";
   const envBase = process.env.ARENA_API_BASE_URL || process.env.OPENAI_BASE_URL || "";
   const envModel = process.env.AI_MODEL || "";
-  if (envKey) {
+  if (arenaKey) {
     return {
-      provider: envBase && !envBase.includes("arena") ? "custom" : "arena",
+      provider: "arena",
       baseUrl: normalizeBase(envBase || DEFAULT_ARENA_BASE),
-      apiKey: envKey,
+      apiKey: arenaKey,
       model: envModel || DEFAULT_ARENA_MODEL,
       source: "env",
     };
   }
+  // Explicitly configured key (e.g. Arena AI) beats generic env fallbacks.
   const db = getDb();
   const [row] = await db.select().from(aiConfig).where(eq(aiConfig.id, "default"));
   if (row?.apiKeyEnc) {
@@ -93,6 +94,28 @@ export async function getAiConfig(): Promise<ResolvedAiConfig> {
       apiKey,
       model: row.model || DEFAULT_ARENA_MODEL,
       source: "settings",
+    };
+  }
+  const envKey = process.env.AI_API_KEY || process.env.OPENAI_API_KEY || "";
+  if (envKey) {
+    return {
+      provider: envBase && !envBase.includes("arena") ? "custom" : "arena",
+      baseUrl: normalizeBase(envBase || DEFAULT_ARENA_BASE),
+      apiKey: envKey,
+      model: envModel || DEFAULT_ARENA_MODEL,
+      source: "env",
+    };
+  }
+  // Built-in fallback: Neon AI gateway (OpenAI-compatible) provisioned with the database.
+  const neonKey = process.env.NEON_AI_GATEWAY_TOKEN || "";
+  const neonBase = process.env.NEON_AI_GATEWAY_BASE_URL || "";
+  if (neonKey && neonBase) {
+    return {
+      provider: "neon",
+      baseUrl: normalizeBase(neonBase),
+      apiKey: neonKey,
+      model: envModel || "",
+      source: "env",
     };
   }
   return {
