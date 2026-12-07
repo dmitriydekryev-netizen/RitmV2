@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { handleApiError, assertMutationAllowed, jsonOk } from "@/server/api-helpers";
 import { requireUser, requireModule, type AccessModule, ApiError } from "@/server/auth/guard";
 import { getClientMeta, type AuthContext } from "@/server/auth/session";
+import { kickBackgroundChecks } from "@/server/monitoring/kick";
 
 export interface ApiContext extends AuthContext {
   req: NextRequest;
@@ -34,6 +35,7 @@ export function createHandler(options: Options, handler: Handler) {
     routeCtx: { params: Promise<Record<string, string>> }
   ) => {
     try {
+      kickBackgroundChecks();
       if (!options.skipCsrf) await assertMutationAllowed(req);
 
       let params: Record<string, string> = {};
