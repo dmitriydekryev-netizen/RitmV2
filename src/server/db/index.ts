@@ -46,10 +46,14 @@ export function poolConfigFromUrl(connectionString: string): PoolConfig {
 }
 
 export function createAppPool(connectionString?: string): Pool {
-  const url = connectionString ?? process.env.DATABASE_URL;
+  // DATABASE_URL is the canonical variable; POSTGRES_URL is picked up from
+  // Vercel Postgres / Neon integrations so their auto-injected env works as-is.
+  const url =
+    connectionString ?? process.env.DATABASE_URL ?? process.env.POSTGRES_URL;
   if (!url) {
     throw new DatabaseConfigError(
-      "DATABASE_URL is not set — the server has no database to connect to."
+      "DATABASE_URL is not set — the server has no database to connect to. " +
+        "Set DATABASE_URL (or POSTGRES_URL from the Vercel Postgres / Neon integration)."
     );
   }
   const pool = new Pool(poolConfigFromUrl(url));

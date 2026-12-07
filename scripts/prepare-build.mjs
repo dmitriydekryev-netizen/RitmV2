@@ -14,13 +14,18 @@ import { spawnSync } from "node:child_process";
 
 const onVercel = !!process.env.VERCEL;
 
+// Vercel Postgres / Neon integrations inject POSTGRES_URL — treat it as DATABASE_URL.
+if (!process.env.DATABASE_URL && process.env.POSTGRES_URL) {
+  process.env.DATABASE_URL = process.env.POSTGRES_URL;
+}
+
 if (!process.env.DATABASE_URL) {
   const msg =
-    "[prepare-build] DATABASE_URL is not set — skipping database provisioning.";
+    "[prepare-build] DATABASE_URL (or POSTGRES_URL) is not set — skipping database provisioning.";
   if (onVercel) {
     console.error(msg);
     console.error(
-      "[prepare-build] On Vercel, set DATABASE_URL (and SESSION_SECRET) in Project Settings → Environment Variables, then redeploy."
+      "[prepare-build] On Vercel, set DATABASE_URL or POSTGRES_URL (and SESSION_SECRET) in Project Settings → Environment Variables, then redeploy."
     );
     process.exit(1);
   }

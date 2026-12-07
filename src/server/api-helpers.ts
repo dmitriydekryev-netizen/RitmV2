@@ -19,7 +19,7 @@ export function handleApiError(err: unknown) {
   if (err instanceof DatabaseConfigError) {
     console.error("[api] database configuration error:", err.message);
     return jsonError(
-      "The server has no database connection. Set the DATABASE_URL environment variable (and run the setup) on the server.",
+      "The server has no database connection. Set the DATABASE_URL (or POSTGRES_URL) environment variable (and run the setup) on the server.",
       503
     );
   }
