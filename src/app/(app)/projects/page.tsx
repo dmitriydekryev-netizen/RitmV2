@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { tr } from "@/lib/i18n";
 import Link from "next/link";
 import { useSearchParams, useRouter } from "next/navigation";
 import { motion } from "framer-motion";
@@ -49,9 +50,9 @@ function ProjectCard({ project, onEdit, onArchive, onDelete }: {
             </button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
-            <DropdownMenuItem onClick={onEdit}><Pencil className="size-3.5" /> Edit</DropdownMenuItem>
-            <DropdownMenuItem onClick={onArchive}><Archive className="size-3.5" /> Archive</DropdownMenuItem>
-            <DropdownMenuItem destructive onClick={onDelete}><Trash2 className="size-3.5" /> Delete</DropdownMenuItem>
+            <DropdownMenuItem onClick={onEdit}><Pencil className="size-3.5" />{tr("a.7dce122004")}</DropdownMenuItem>
+            <DropdownMenuItem onClick={onArchive}><Archive className="size-3.5" />{tr("a.e727b00944")}</DropdownMenuItem>
+            <DropdownMenuItem destructive onClick={onDelete}><Trash2 className="size-3.5" />{tr("a.f2a6c498fb")}</DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
@@ -67,7 +68,7 @@ function ProjectCard({ project, onEdit, onArchive, onDelete }: {
 
       <div className="mt-4">
         <div className="mb-1.5 flex items-center justify-between text-[0.6875rem] text-text-secondary">
-          <span>Progress</span>
+          <span>{tr("a.46b5f8c58b")}</span>
           <span className="tabular-nums font-medium">{project.progress ?? 0}%</span>
         </div>
         <div className="h-1.5 w-full overflow-hidden rounded-full bg-surface-3">
@@ -86,7 +87,7 @@ function ProjectCard({ project, onEdit, onArchive, onDelete }: {
           <FolderKanban className="size-3.5" /> {project.taskCount ?? 0} tasks
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <CalendarDays className="size-3.5" /> {project.dueDate ? formatDate(project.dueDate) : "No deadline"}
+          <CalendarDays className="size-3.5" /> {project.dueDate ? formatDate(project.dueDate) : tr("a.024a3e73c2")}
         </span>
       </div>
     </motion.div>
@@ -139,7 +140,7 @@ function ProjectDialog({
 
   async function save() {
     if (!values.name.trim()) {
-      toast.warning("Name required", "Please enter a project name.");
+      toast.warning(tr("a.483caa9528"), tr("a.d4f720849d"));
       return;
     }
     setSaving(true);
@@ -154,10 +155,10 @@ function ProjectDialog({
       };
       if (project) {
         await api.patch(`/api/projects/${project.id}`, payload);
-        toast.success("Project updated");
+        toast.success(tr("a.4060c01269"));
       } else {
         await api.post("/api/projects", payload);
-        toast.success("Project created");
+        toast.success(tr("a.f2f16a5b74"));
       }
       onOpenChange(false);
       onSaved();
@@ -170,47 +171,47 @@ function ProjectDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent title={project ? "Edit project" : "Create project"} description={project ? undefined : "Set up a new project for your team."}>
+      <DialogContent title={project ? tr("a.95c421c82d") : tr("a.7e94fd31ac")} description={project ? undefined : tr("a.0eea71fd2f")}>
         <DialogBody className="flex flex-col gap-4">
           <div className="flex flex-col gap-1.5">
-            <label className="text-[0.8125rem] font-medium">Name</label>
+            <label className="text-[0.8125rem] font-medium">{tr("a.49ee308734")}</label>
             <Input
               value={values.name}
               onChange={(e) => setValues((v) => ({ ...v, name: e.target.value }))}
-              placeholder="Project name"
+              placeholder={tr("a.7adea0d9c7")}
               autoFocus
             />
           </div>
           <div className="flex flex-col gap-1.5">
-            <label className="text-[0.8125rem] font-medium">Description</label>
+            <label className="text-[0.8125rem] font-medium">{tr("a.b5a7adde1a")}</label>
             <Textarea
               value={values.description}
               onChange={(e) => setValues((v) => ({ ...v, description: e.target.value }))}
-              placeholder="What is this project about?"
+              placeholder={tr("a.1445882237")}
               rows={3}
             />
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div className="flex flex-col gap-1.5">
-              <label className="text-[0.8125rem] font-medium">Status</label>
+              <label className="text-[0.8125rem] font-medium">{tr("a.ec53a8c4f0")}</label>
               <Select value={values.status} onValueChange={(v) => setValues((s) => ({ ...s, status: v as ProjectStatus }))}>
                 <SelectTrigger><SelectValue /></SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="planning">Planning</SelectItem>
-                  <SelectItem value="active">Active</SelectItem>
-                  <SelectItem value="on_hold">On hold</SelectItem>
-                  <SelectItem value="completed">Completed</SelectItem>
+                  <SelectItem value="planning">{tr("a.21d28aa03f")}</SelectItem>
+                  <SelectItem value="active">{tr("a.4d3d769b81")}</SelectItem>
+                  <SelectItem value="on_hold">{tr("a.428c47a725")}</SelectItem>
+                  <SelectItem value="completed">{tr("a.07ca5050e6")}</SelectItem>
                 </SelectContent>
               </Select>
             </div>
             <div className="flex flex-col gap-1.5">
-              <label className="text-[0.8125rem] font-medium">Priority</label>
+              <label className="text-[0.8125rem] font-medium">{tr("a.502996d979")}</label>
               <Select value={values.priority} onValueChange={(v) => setValues((s) => ({ ...s, priority: v as Priority }))}>
                 <SelectTrigger><SelectValue /></SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="low">Low</SelectItem>
-                  <SelectItem value="medium">Medium</SelectItem>
-                  <SelectItem value="high">High</SelectItem>
+                  <SelectItem value="low">{tr("a.28d0edd045")}</SelectItem>
+                  <SelectItem value="medium">{tr("a.87f8a6ab85")}</SelectItem>
+                  <SelectItem value="high">{tr("a.655d20c1ca")}</SelectItem>
                   <SelectItem value="critical">Critical</SelectItem>
                 </SelectContent>
               </Select>
@@ -218,18 +219,18 @@ function ProjectDialog({
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div className="flex flex-col gap-1.5">
-              <label className="text-[0.8125rem] font-medium">Start date</label>
+              <label className="text-[0.8125rem] font-medium">{tr("a.4d34f1097f")}</label>
               <Input type="date" value={values.startDate} onChange={(e) => setValues((v) => ({ ...v, startDate: e.target.value }))} />
             </div>
             <div className="flex flex-col gap-1.5">
-              <label className="text-[0.8125rem] font-medium">Due date</label>
+              <label className="text-[0.8125rem] font-medium">{tr("a.2e79cbc13b")}</label>
               <Input type="date" value={values.dueDate} onChange={(e) => setValues((v) => ({ ...v, dueDate: e.target.value }))} />
             </div>
           </div>
         </DialogBody>
         <DialogFooter>
-          <Button variant="secondary" onClick={() => onOpenChange(false)} disabled={saving}>Cancel</Button>
-          <Button onClick={() => void save()} loading={saving}>{project ? "Save changes" : "Create project"}</Button>
+          <Button variant="secondary" onClick={() => onOpenChange(false)} disabled={saving}>{tr("a.ea4788705e")}</Button>
+          <Button onClick={() => void save()} loading={saving}>{project ? tr("a.daa6b483e9") : tr("a.7e94fd31ac")}</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>
@@ -264,7 +265,7 @@ export default function ProjectsPage() {
   async function archiveProject(p: ProjectDto) {
     try {
       await api.patch(`/api/projects/${p.id}`, { status: p.status === "archived" ? "active" : "archived" });
-      toast.success(p.status === "archived" ? "Project restored" : "Project archived");
+      toast.success(p.status === "archived" ? tr("a.0f3f677fe9") : tr("a.0f8b102baa"));
       void refetch();
     } catch (err) {
       toast.error("Could not archive the project", err instanceof Error ? err.message : undefined);
@@ -276,7 +277,7 @@ export default function ProjectsPage() {
     setDeleteLoading(true);
     try {
       await api.delete(`/api/projects/${deleting.id}`);
-      toast.success("Project deleted");
+      toast.success(tr("a.7d8d5b1086"));
       setDeleting(null);
       void refetch();
     } catch (err) {
@@ -303,7 +304,7 @@ export default function ProjectsPage() {
           <Input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search projects…"
+            placeholder={tr("a.11fd1f7755")}
             icon={<Search />}
           />
         </div>
@@ -311,11 +312,11 @@ export default function ProjectsPage() {
           <Select value={statusFilter} onValueChange={setStatusFilter}>
             <SelectTrigger className="w-40"><SelectValue placeholder="Status" /></SelectTrigger>
             <SelectContent>
-              <SelectItem value="all">All statuses</SelectItem>
-              <SelectItem value="planning">Planning</SelectItem>
-              <SelectItem value="active">Active</SelectItem>
-              <SelectItem value="on_hold">On hold</SelectItem>
-              <SelectItem value="completed">Completed</SelectItem>
+              <SelectItem value="all">{tr("a.96e3d39826")}</SelectItem>
+              <SelectItem value="planning">{tr("a.21d28aa03f")}</SelectItem>
+              <SelectItem value="active">{tr("a.4d3d769b81")}</SelectItem>
+              <SelectItem value="on_hold">{tr("a.428c47a725")}</SelectItem>
+              <SelectItem value="completed">{tr("a.07ca5050e6")}</SelectItem>
             </SelectContent>
           </Select>
         </div>
@@ -328,11 +329,11 @@ export default function ProjectsPage() {
       ) : projects.length === 0 ? (
         <EmptyState
           icon={FolderKanban}
-          title={query || statusFilter !== "all" ? "No projects match your filters" : "No projects yet"}
-          description={query || statusFilter !== "all" ? "Try adjusting the search or filters." : "Create your first project to start organizing the work."}
+          title={query || statusFilter !== "all" ? tr("a.f36ddf5872") : tr("a.09fabda990")}
+          description={query || statusFilter !== "all" ? tr("a.1fa4336f0f") : tr("a.0e6057a70d")}
           action={
             !query && statusFilter === "all" ? (
-              <Button onClick={() => { setEditing(null); setDialogOpen(true); }}><Plus /> Create project</Button>
+              <Button onClick={() => { setEditing(null); setDialogOpen(true); }}><Plus />{tr("a.7e94fd31ac")}</Button>
             ) : undefined
           }
         />
@@ -364,8 +365,8 @@ export default function ProjectsPage() {
         open={!!deleting}
         onOpenChange={(v) => !v && setDeleting(null)}
         title={`Delete project "${deleting?.name}"?`}
-        description="This permanently removes the project and its board links. Tasks on boards are kept. This action cannot be undone."
-        confirmLabel="Delete project"
+        description={tr("a.7fe973c510")}
+        confirmLabel={tr("a.3cc8b4c2d2")}
         destructive
         loading={deleteLoading}
         onConfirm={deleteProject}

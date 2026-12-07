@@ -10,7 +10,7 @@ import type { MeDto } from "@/lib/types";
 
 export function AppShell({ me, children }: { me: MeDto; children: React.ReactNode }) {
   const [mobileOpen, setMobileOpen] = React.useState(false);
-  const { setLang } = useLang();
+  const { setLang, lang } = useLang();
   const pathname = usePathname();
 
   // Restore the language saved in the user's profile (once, on mount).
@@ -24,7 +24,7 @@ export function AppShell({ me, children }: { me: MeDto; children: React.ReactNod
   }, []);
 
   return (
-    <div className="min-h-screen bg-bg">
+    <div className="min-h-screen bg-bg" key={lang}>
       <Sidebar me={me} />
       <SidebarRail me={me} />
       <MobileMenu open={mobileOpen} onClose={() => setMobileOpen(false)} me={me} />

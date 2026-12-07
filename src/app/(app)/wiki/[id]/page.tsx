@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { tr } from "@/lib/i18n";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import {
@@ -83,13 +84,13 @@ export default function WikiDetailPage() {
   async function save() {
     if (!page) return;
     if (!title.trim()) {
-      toast.warning("Title required");
+      toast.warning(tr("a.c7a075353c"));
       return;
     }
     setSaving(true);
     try {
       await api.patch(`/api/wiki/${page.id}`, { title: title.trim(), content });
-      toast.success("Page saved");
+      toast.success(tr("a.6c071490ae"));
       setEditing(false);
       void refetch();
     } catch (err) {
@@ -114,7 +115,7 @@ export default function WikiDetailPage() {
     setDeleteLoading(true);
     try {
       await api.delete(`/api/wiki/${page.id}`);
-      toast.success("Page deleted");
+      toast.success(tr("a.8372d85a5d"));
       router.replace("/wiki");
     } catch (err) {
       toast.error("Could not delete the page", err instanceof Error ? err.message : undefined);
@@ -122,14 +123,14 @@ export default function WikiDetailPage() {
     }
   }
 
-  if (loading && !page) return <PageLoader label="Loading page…" />;
+  if (loading && !page) return <PageLoader label={tr("a.f270351d8e")} />;
   if (error || !page) {
     return (
       <EmptyState
         icon={AlertTriangle}
-        title="Page not found"
-        description={error ?? "It may have been deleted."}
-        action={<Button asChild variant="secondary"><Link href="/wiki"><ArrowLeft /> Back to wiki</Link></Button>}
+        title={tr("a.d0fbda9855")}
+        description={error ?? tr("a.316be115a8")}
+        action={<Button asChild variant="secondary"><Link href="/wiki"><ArrowLeft />{tr("a.db8f2689f4")}</Link></Button>}
       />
     );
   }
@@ -160,8 +161,7 @@ export default function WikiDetailPage() {
           editing ? (
             <>
               <Button variant="secondary" onClick={() => { setEditing(false); setTitle(page.title); setContent(page.content); }}>
-                <X /> Cancel
-              </Button>
+                <X />{tr("a.ea4788705e")}</Button>
               <Button loading={saving} onClick={() => void save()}>
                 <Save /> Save page
               </Button>
@@ -171,8 +171,8 @@ export default function WikiDetailPage() {
               <Button variant="secondary" onClick={() => void toggleFavorite()}>
                 <Star className={cn(page.isFavorite && "fill-warning text-warning")} /> {page.isFavorite ? "Favorited" : "Favorite"}
               </Button>
-              <Button variant="secondary" onClick={() => setEditing(true)}><Pencil /> Edit</Button>
-              <Button variant="destructive" onClick={() => setDeleteOpen(true)}><Trash2 /> Delete</Button>
+              <Button variant="secondary" onClick={() => setEditing(true)}><Pencil />{tr("a.7dce122004")}</Button>
+              <Button variant="destructive" onClick={() => setDeleteOpen(true)}><Trash2 />{tr("a.f2a6c498fb")}</Button>
             </>
           )
         }
@@ -185,13 +185,13 @@ export default function WikiDetailPage() {
             <Tabs value={tab} onValueChange={(v) => setTab(v as "write" | "preview")}>
               <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                 <TabsList>
-                  <TabsTrigger value="write"><Pencil className="size-3.5" /> Write</TabsTrigger>
-                  <TabsTrigger value="preview"><Eye className="size-3.5" /> Preview</TabsTrigger>
+                  <TabsTrigger value="write"><Pencil className="size-3.5" />{tr("a.1129c0e4d4")}</TabsTrigger>
+                  <TabsTrigger value="preview"><Eye className="size-3.5" />{tr("a.31fde7b05a")}</TabsTrigger>
                 </TabsList>
                 {/* Toolbar */}
                 <div className="flex flex-wrap items-center gap-0.5 rounded-[9px] border border-border bg-surface-2 p-1">
                   {[
-                    { icon: Heading1, label: "Heading 1", action: () => insert("# ", "", true), block: true },
+                    { icon: Heading1, label: tr("a.fd7500ca2a"), action: () => insert("# ", "", true), block: true },
                     { icon: Heading2, label: "Heading 2", action: () => insert("## ", "", true), block: true },
                     { icon: Bold, label: "Bold", action: () => insert("**", "**") },
                     { icon: Italic, label: "Italic", action: () => insert("*", "*") },
@@ -219,7 +219,7 @@ export default function WikiDetailPage() {
                   ref={textareaRef}
                   value={content}
                   onChange={(e) => setContent(e.target.value)}
-                  placeholder="Write in Markdown…"
+                  placeholder={tr("a.5785214d45")}
                   className="min-h-[520px] w-full resize-y rounded-[10px] border border-border bg-surface px-4 py-3 font-mono text-[0.8125rem] leading-relaxed text-text outline-none transition-colors focus:border-accent"
                 />
               </TabsContent>
@@ -228,7 +228,7 @@ export default function WikiDetailPage() {
                   {content.trim() ? (
                     <Markdown content={content} />
                   ) : (
-                    <p className="py-16 text-center text-[0.8125rem] text-text-tertiary">Nothing to preview yet.</p>
+                    <p className="py-16 text-center text-[0.8125rem] text-text-tertiary">{tr("a.390c9c05a0")}</p>
                   )}
                 </div>
               </TabsContent>
@@ -237,8 +237,8 @@ export default function WikiDetailPage() {
             <Markdown content={page.content} />
           ) : (
             <div className="flex flex-col items-center gap-3 py-16 text-center">
-              <p className="text-[0.875rem] text-text-secondary">This page has no content yet.</p>
-              <Button onClick={() => setEditing(true)}><Pencil /> Start writing</Button>
+              <p className="text-[0.875rem] text-text-secondary">{tr("a.e9fac46f92")}</p>
+              <Button onClick={() => setEditing(true)}><Pencil />{tr("a.1301acd8a8")}</Button>
             </div>
           )}
         </div>
@@ -246,22 +246,22 @@ export default function WikiDetailPage() {
         {/* Sidebar */}
         <div className="flex flex-col gap-4">
           <div className="card p-5">
-            <p className="mb-3 text-[0.8125rem] font-semibold text-text">Page info</p>
+            <p className="mb-3 text-[0.8125rem] font-semibold text-text">{tr("a.595684f136")}</p>
             <dl className="flex flex-col gap-2 text-[0.8125rem]">
               <div className="flex justify-between gap-2">
-                <dt className="text-text-secondary">Author</dt>
+                <dt className="text-text-secondary">{tr("a.a517747c3d")}</dt>
                 <dd className="truncate text-text">{page.author.name}</dd>
               </div>
               <div className="flex justify-between gap-2">
-                <dt className="text-text-secondary">Created</dt>
+                <dt className="text-text-secondary">{tr("a.0eceeb4586")}</dt>
                 <dd className="text-text">{formatDateTime(page.createdAt)}</dd>
               </div>
               <div className="flex justify-between gap-2">
-                <dt className="text-text-secondary">Updated</dt>
+                <dt className="text-text-secondary">{tr("a.ff0a3b7f3d")}</dt>
                 <dd className="text-text">{formatDateTime(page.updatedAt)}</dd>
               </div>
               <div className="flex justify-between gap-2">
-                <dt className="text-text-secondary">Slug</dt>
+                <dt className="text-text-secondary">{tr("a.0c90858852")}</dt>
                 <dd className="max-w-[55%] truncate font-mono text-xs text-text">{page.slug}</dd>
               </div>
             </dl>
@@ -269,7 +269,7 @@ export default function WikiDetailPage() {
 
           {page.versions && page.versions.length > 0 && (
             <div className="card p-5">
-              <p className="mb-3 text-[0.8125rem] font-semibold text-text">Edit history</p>
+              <p className="mb-3 text-[0.8125rem] font-semibold text-text">{tr("a.445048b186")}</p>
               <div className="flex flex-col gap-2.5">
                 {page.versions.slice(0, 8).map((v) => (
                   <div key={v.id} className="flex items-start gap-2">
@@ -292,8 +292,8 @@ export default function WikiDetailPage() {
         open={deleteOpen}
         onOpenChange={setDeleteOpen}
         title={`Delete page "${page.title}"?`}
-        description="The page and its edit history will be permanently removed."
-        confirmLabel="Delete page"
+        description={tr("a.be8e9d2898")}
+        confirmLabel={tr("a.d1eef77d5d")}
         destructive
         loading={deleteLoading}
         onConfirm={remove}

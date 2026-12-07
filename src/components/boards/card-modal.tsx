@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { tr } from "@/lib/i18n";
 import {
   AtSign,
   Calendar,
@@ -127,7 +128,7 @@ export function CardModal({
       await api.patch(`/api/cards/${card.id}`, payload);
       await load();
       onChanged();
-      if (!patch) toast.success("Task saved");
+      if (!patch) toast.success(tr("a.abf95a8778"));
     } catch (err) {
       toast.error("Could not save the task", err instanceof Error ? err.message : undefined);
     } finally {
@@ -253,8 +254,8 @@ export function CardModal({
         body: form,
       });
       const payload = await res.json();
-      if (!payload.ok) throw new Error(payload.error ?? "Upload failed");
-      toast.success("File attached");
+      if (!payload.ok) throw new Error(payload.error ?? tr("a.299cb00a7a"));
+      toast.success(tr("a.1e9721aa6e"));
       await load();
     } catch (err) {
       toast.error("Could not upload the file", err instanceof Error ? err.message : undefined);
@@ -275,7 +276,7 @@ export function CardModal({
     if (!card) return;
     try {
       await api.delete(`/api/cards/${card.id}`);
-      toast.success("Task deleted");
+      toast.success(tr("a.fda9ea5dbc"));
       onClose();
       onChanged();
     } catch (err) {
@@ -312,25 +313,25 @@ export function CardModal({
       >
         <DialogBody className="flex flex-col gap-6">
           {loading && !card ? (
-            <div className="py-10 text-center text-[0.8125rem] text-text-tertiary">Loading task…</div>
+            <div className="py-10 text-center text-[0.8125rem] text-text-tertiary">{tr("a.05f28a1ce0")}</div>
           ) : card ? (
             <>
               {/* Meta controls */}
               <div className="grid grid-cols-2 gap-3">
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-[0.6875rem] font-medium uppercase tracking-wider text-text-tertiary">Priority</label>
+                  <label className="text-[0.6875rem] font-medium uppercase tracking-wider text-text-tertiary">{tr("a.502996d979")}</label>
                   <Select value={priority} onValueChange={(v) => { setPriority(v as Priority); if (canManage) void saveDetails({ priority: v as Priority }); }} disabled={!canManage}>
                     <SelectTrigger><SelectValue /></SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="low">Low</SelectItem>
-                      <SelectItem value="medium">Medium</SelectItem>
-                      <SelectItem value="high">High</SelectItem>
+                      <SelectItem value="low">{tr("a.28d0edd045")}</SelectItem>
+                      <SelectItem value="medium">{tr("a.87f8a6ab85")}</SelectItem>
+                      <SelectItem value="high">{tr("a.655d20c1ca")}</SelectItem>
                       <SelectItem value="critical">Critical</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-[0.6875rem] font-medium uppercase tracking-wider text-text-tertiary">Due date</label>
+                  <label className="text-[0.6875rem] font-medium uppercase tracking-wider text-text-tertiary">{tr("a.2e79cbc13b")}</label>
                   <div className="flex items-center gap-2">
                     <Input
                       type="date"
@@ -342,7 +343,7 @@ export function CardModal({
                     <Button
                       variant="ghost"
                       size="iconSm"
-                      title="Mark as completed"
+                      title={tr("a.bfd8b498aa")}
                       disabled={!canManage}
                       onClick={() => void saveDetails({ completed: !card.completedAt })}
                     >
@@ -375,7 +376,7 @@ export function CardModal({
                       </button>
                     );
                   })}
-                  {team.length === 0 && <span className="text-[0.75rem] text-text-tertiary">No team members loaded.</span>}
+                  {team.length === 0 && <span className="text-[0.75rem] text-text-tertiary">{tr("a.e69dff1360")}</span>}
                 </div>
               </div>
 
@@ -406,7 +407,7 @@ export function CardModal({
                         <Input
                           value={newLabelName}
                           onChange={(e) => setNewLabelName(e.target.value)}
-                          placeholder="Label name"
+                          placeholder={tr("a.a841be481a")}
                           className="h-7 w-28 text-xs"
                           autoFocus
                           onKeyDown={(e) => e.key === "Enter" && void createLabel()}
@@ -424,7 +425,7 @@ export function CardModal({
                             ))}
                           </SelectContent>
                         </Select>
-                        <Button size="sm" onClick={() => void createLabel()}>Add</Button>
+                        <Button size="sm" onClick={() => void createLabel()}>{tr("a.ec211f7c20")}</Button>
                         <Button size="sm" variant="ghost" onClick={() => setShowLabelForm(false)}><X /></Button>
                       </span>
                     ) : (
@@ -441,14 +442,14 @@ export function CardModal({
 
               {/* Description */}
               <div>
-                <p className="mb-2 text-[0.6875rem] font-medium uppercase tracking-wider text-text-tertiary">Description</p>
+                <p className="mb-2 text-[0.6875rem] font-medium uppercase tracking-wider text-text-tertiary">{tr("a.b5a7adde1a")}</p>
                 <Textarea
                   value={description}
                   disabled={!canManage}
                   onChange={(e) => setDescription(e.target.value)}
                   onBlur={() => canManage && description !== card.description && void saveDetails()}
                   rows={4}
-                  placeholder="Add a more detailed description…"
+                  placeholder={tr("a.b95188ae78")}
                 />
                 {canManage && (
                   <div className="mt-2 flex justify-end">
@@ -508,7 +509,7 @@ export function CardModal({
                             <Input
                               value={newItemText[cl.id] ?? ""}
                               onChange={(e) => setNewItemText((m) => ({ ...m, [cl.id]: e.target.value }))}
-                              placeholder="Add an item"
+                              placeholder={tr("a.159bad43e9")}
                               className="h-7 text-xs"
                               onKeyDown={(e) => e.key === "Enter" && void addChecklistItem(cl.id)}
                             />
@@ -523,7 +524,7 @@ export function CardModal({
                       <Input
                         value={newChecklistTitle}
                         onChange={(e) => setNewChecklistTitle(e.target.value)}
-                        placeholder="New checklist title"
+                        placeholder={tr("a.665997639e")}
                         className="h-8"
                         onKeyDown={(e) => e.key === "Enter" && void addChecklist()}
                       />
@@ -598,7 +599,7 @@ export function CardModal({
                       value={comment}
                       onChange={(e) => setComment(e.target.value)}
                       rows={2}
-                      placeholder="Write a comment…"
+                      placeholder={tr("a.a071ce2328")}
                       onKeyDown={(e) => {
                         if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) void sendComment();
                       }}
@@ -623,7 +624,7 @@ export function CardModal({
               </div>
             </>
           ) : (
-            <div className="py-10 text-center text-[0.8125rem] text-text-tertiary">Task not found.</div>
+            <div className="py-10 text-center text-[0.8125rem] text-text-tertiary">{tr("a.105d3e0939")}</div>
           )}
         </DialogBody>
       </DialogContent>

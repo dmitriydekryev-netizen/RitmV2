@@ -2,6 +2,8 @@
  * UI dictionaries for Home Ritm. Keys are dot-namespaced.
  * Keep both languages in sync — `ru` is typed against `en`.
  */
+import { autoEn, autoRu } from "./auto";
+
 export const en = {
   // ---- common ----
   "common.save": "Save",
@@ -420,4 +422,7 @@ export const ru: Record<TranslationKey, string> = {
   "profile.stats": "Ваша статистика",
 };
 
-export const dictionaries: Record<string, Record<string, string>> = { en, ru };
+export const dictionaries: Record<string, Record<string, string>> = {
+  en: { ...en, ...autoEn },
+  ru: { ...ru, ...autoRu },
+};

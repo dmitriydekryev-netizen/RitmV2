@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { tr } from "@/lib/i18n";
 import Link from "next/link";
 import { useSearchParams, useRouter } from "next/navigation";
 import { motion } from "framer-motion";
@@ -77,12 +78,12 @@ function MonitorCard({ monitor, onEdit, onToggle, onDelete, onCheck }: {
               </button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
-              <DropdownMenuItem onClick={onCheck}><RefreshCw className="size-3.5" /> Check now</DropdownMenuItem>
-              <DropdownMenuItem onClick={onEdit}><Pencil className="size-3.5" /> Edit</DropdownMenuItem>
+              <DropdownMenuItem onClick={onCheck}><RefreshCw className="size-3.5" />{tr("a.2c872e677f")}</DropdownMenuItem>
+              <DropdownMenuItem onClick={onEdit}><Pencil className="size-3.5" />{tr("a.7dce122004")}</DropdownMenuItem>
               <DropdownMenuItem onClick={onToggle}>
-                {monitor.enabled ? <><Pause className="size-3.5" /> Pause monitoring</> : <><Play className="size-3.5" /> Resume monitoring</>}
+                {monitor.enabled ? <><Pause className="size-3.5" />{tr("a.ea0ac313bf")}</> : <><Play className="size-3.5" />{tr("a.eaa927ebc6")}</>}
               </DropdownMenuItem>
-              <DropdownMenuItem destructive onClick={onDelete}><Trash2 className="size-3.5" /> Delete</DropdownMenuItem>
+              <DropdownMenuItem destructive onClick={onDelete}><Trash2 className="size-3.5" />{tr("a.f2a6c498fb")}</DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
         </div>
@@ -92,22 +93,22 @@ function MonitorCard({ monitor, onEdit, onToggle, onDelete, onCheck }: {
 
       <div className="mt-4 grid grid-cols-3 gap-2">
         <div className="rounded-[9px] bg-surface-2 px-3 py-2">
-          <p className="text-[0.625rem] font-medium uppercase tracking-wider text-text-tertiary">Response</p>
+          <p className="text-[0.625rem] font-medium uppercase tracking-wider text-text-tertiary">{tr("a.d64ed3e9c1")}</p>
           <p className="mt-0.5 text-[0.875rem] font-semibold tabular-nums text-text">{formatDurationMs(monitor.lastResponseMs)}</p>
         </div>
         <div className="rounded-[9px] bg-surface-2 px-3 py-2">
-          <p className="text-[0.625rem] font-medium uppercase tracking-wider text-text-tertiary">Uptime</p>
+          <p className="text-[0.625rem] font-medium uppercase tracking-wider text-text-tertiary">{tr("a.d0ecc25ff2")}</p>
           <p className="mt-0.5 text-[0.875rem] font-semibold tabular-nums text-text">{formatUptime(monitor.uptimePercent ?? null)}</p>
         </div>
         <div className="rounded-[9px] bg-surface-2 px-3 py-2">
-          <p className="text-[0.625rem] font-medium uppercase tracking-wider text-text-tertiary">Interval</p>
+          <p className="text-[0.625rem] font-medium uppercase tracking-wider text-text-tertiary">{tr("a.d16dd01adf")}</p>
           <p className="mt-0.5 text-[0.875rem] font-semibold tabular-nums text-text">{monitor.intervalSec >= 3600 ? `${monitor.intervalSec / 3600}h` : `${Math.round(monitor.intervalSec / 60)}m`}</p>
         </div>
       </div>
 
       <div className="mt-3.5 flex items-center justify-between border-t border-border pt-3 text-[0.6875rem] text-text-tertiary">
         <span className="inline-flex items-center gap-1.5">
-          <Clock className="size-3.5" /> {monitor.lastCheckAt ? `Checked ${formatRelative(monitor.lastCheckAt)}` : "Not checked yet"}
+          <Clock className="size-3.5" /> {monitor.lastCheckAt ? `Checked ${formatRelative(monitor.lastCheckAt)}` : tr("a.883ac3fd8c")}
         </span>
         {monitor.checkSsl && monitor.sslExpiresAt && (
           <span className="inline-flex items-center gap-1.5">
@@ -182,17 +183,17 @@ function MonitorDialog({
 
   async function save() {
     if (!form.name.trim() || !form.url.trim()) {
-      toast.warning("Missing fields", "Name and URL are required.");
+      toast.warning(tr("a.13df578351"), tr("a.654e69877c"));
       return;
     }
     setSaving(true);
     try {
       if (monitor) {
         await api.patch(`/api/monitors/${monitor.id}`, form);
-        toast.success("Monitor updated");
+        toast.success(tr("a.3d06f6c5a9"));
       } else {
         await api.post("/api/monitors", form);
-        toast.success("Site added to monitoring");
+        toast.success(tr("a.cf314092ff"));
       }
       onOpenChange(false);
       onSaved();
@@ -206,41 +207,41 @@ function MonitorDialog({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
-        title={monitor ? "Edit monitor" : "Add site to monitoring"}
-        description="The server checks the site in the background on the selected interval."
+        title={monitor ? tr("a.b90a660758") : tr("a.82a1bdcafb")}
+        description={tr("a.d2468e6d1c")}
       >
         <DialogBody className="flex flex-col gap-4">
           <div className="flex flex-col gap-1.5">
-            <label className="text-[0.8125rem] font-medium">Name</label>
-            <Input value={form.name} onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))} placeholder="My production site" autoFocus />
+            <label className="text-[0.8125rem] font-medium">{tr("a.49ee308734")}</label>
+            <Input value={form.name} onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))} placeholder={tr("a.339e247d55")} autoFocus />
           </div>
           <div className="flex flex-col gap-1.5">
-            <label className="text-[0.8125rem] font-medium">URL</label>
+            <label className="text-[0.8125rem] font-medium">{tr("a.e6b391a8d2")}</label>
             <Input value={form.url} onChange={(e) => setForm((f) => ({ ...f, url: e.target.value }))} placeholder="https://example.com" />
             <p className="text-[0.6875rem] text-text-tertiary">Only public HTTP/HTTPS addresses are allowed (SSRF protection).</p>
           </div>
           <div className="flex flex-col gap-1.5">
-            <label className="text-[0.8125rem] font-medium">Description</label>
+            <label className="text-[0.8125rem] font-medium">{tr("a.b5a7adde1a")}</label>
             <Textarea rows={2} value={form.description} onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))} placeholder="Optional" />
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div className="flex flex-col gap-1.5">
-              <label className="text-[0.8125rem] font-medium">Check interval</label>
+              <label className="text-[0.8125rem] font-medium">{tr("a.e77aee61e2")}</label>
               <Select value={String(form.intervalSec)} onValueChange={(v) => setForm((f) => ({ ...f, intervalSec: Number(v) }))}>
                 <SelectTrigger><SelectValue /></SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="60">Every minute</SelectItem>
-                  <SelectItem value="300">Every 5 minutes</SelectItem>
-                  <SelectItem value="900">Every 15 minutes</SelectItem>
-                  <SelectItem value="1800">Every 30 minutes</SelectItem>
-                  <SelectItem value="3600">Every hour</SelectItem>
-                  <SelectItem value="21600">Every 6 hours</SelectItem>
-                  <SelectItem value="86400">Daily</SelectItem>
+                  <SelectItem value="60">{tr("a.5f86190bdd")}</SelectItem>
+                  <SelectItem value="300">{tr("a.e2f640bf5d")}</SelectItem>
+                  <SelectItem value="900">{tr("a.cb2531191d")}</SelectItem>
+                  <SelectItem value="1800">{tr("a.4f6969a709")}</SelectItem>
+                  <SelectItem value="3600">{tr("a.02fd27d295")}</SelectItem>
+                  <SelectItem value="21600">{tr("a.ccd21fd3ff")}</SelectItem>
+                  <SelectItem value="86400">{tr("a.c512b68543")}</SelectItem>
                 </SelectContent>
               </Select>
             </div>
             <div className="flex flex-col gap-1.5">
-              <label className="text-[0.8125rem] font-medium">Expected HTTP status</label>
+              <label className="text-[0.8125rem] font-medium">{tr("a.f43b3810c1")}</label>
               <Input
                 type="number"
                 value={form.expectedStatus}
@@ -250,22 +251,22 @@ function MonitorDialog({
           </div>
           <div className="flex flex-col gap-3 rounded-[10px] border border-border p-3.5">
             <label className="flex cursor-pointer items-center justify-between gap-3">
-              <span className="text-[0.8125rem] text-text">SSL certificate checks</span>
+              <span className="text-[0.8125rem] text-text">{tr("a.1c1c8d3750")}</span>
               <Switch checked={form.checkSsl} onCheckedChange={(v) => setForm((f) => ({ ...f, checkSsl: v }))} />
             </label>
             <label className="flex cursor-pointer items-center justify-between gap-3">
-              <span className="text-[0.8125rem] text-text">Notify when the site goes down</span>
+              <span className="text-[0.8125rem] text-text">{tr("a.31452248e0")}</span>
               <Switch checked={form.notifyOnDown} onCheckedChange={(v) => setForm((f) => ({ ...f, notifyOnDown: v }))} />
             </label>
             <label className="flex cursor-pointer items-center justify-between gap-3">
-              <span className="text-[0.8125rem] text-text">Notify when the site recovers</span>
+              <span className="text-[0.8125rem] text-text">{tr("a.cd2d9d975b")}</span>
               <Switch checked={form.notifyOnUp} onCheckedChange={(v) => setForm((f) => ({ ...f, notifyOnUp: v }))} />
             </label>
           </div>
         </DialogBody>
         <DialogFooter>
-          <Button variant="secondary" onClick={() => onOpenChange(false)} disabled={saving}>Cancel</Button>
-          <Button onClick={() => void save()} loading={saving}>{monitor ? "Save changes" : "Start monitoring"}</Button>
+          <Button variant="secondary" onClick={() => onOpenChange(false)} disabled={saving}>{tr("a.ea4788705e")}</Button>
+          <Button onClick={() => void save()} loading={saving}>{monitor ? tr("a.daa6b483e9") : tr("a.f96cbe7327")}</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>
@@ -300,7 +301,7 @@ export default function MonitoringPage() {
   async function toggleMonitor(m: MonitorDto) {
     try {
       await api.patch(`/api/monitors/${m.id}`, { enabled: !m.enabled });
-      toast.success(m.enabled ? "Monitoring paused" : "Monitoring resumed");
+      toast.success(m.enabled ? tr("a.dcd458367d") : tr("a.3aeefc7e89"));
       void refetch();
     } catch (err) {
       toast.error("Could not update the monitor", err instanceof Error ? err.message : undefined);
@@ -310,10 +311,10 @@ export default function MonitoringPage() {
   async function checkNow(m: MonitorDto) {
     try {
       await api.post(`/api/monitors/${m.id}/checks`);
-      toast.success("Check completed", `${m.name} has been checked.`);
+      toast.success(tr("a.58b67376fe"), `${m.name} has been checked.`);
       void refetch();
     } catch (err) {
-      toast.error("Check failed", err instanceof Error ? err.message : undefined);
+      toast.error(tr("a.85e5e1c789"), err instanceof Error ? err.message : undefined);
     }
   }
 
@@ -322,7 +323,7 @@ export default function MonitoringPage() {
     setDeleteLoading(true);
     try {
       await api.delete(`/api/monitors/${deleting.id}`);
-      toast.success("Monitor deleted");
+      toast.success(tr("a.81b10ba8e1"));
       setDeleting(null);
       void refetch();
     } catch (err) {
@@ -339,8 +340,7 @@ export default function MonitoringPage() {
         description="Server-side availability, response time, DNS and SSL checks — running 24/7 in the background."
         actions={
           <Button onClick={() => { setEditing(null); setDialogOpen(true); }}>
-            <Plus /> Add site
-          </Button>
+            <Plus />{tr("a.c9bf00d6ab")}</Button>
         }
       />
 
@@ -349,28 +349,28 @@ export default function MonitoringPage() {
         <div className="card flex items-center gap-3 p-4">
           <span className="flex size-9 items-center justify-center rounded-full bg-success-soft"><Globe className="size-4.5 text-success" /></span>
           <div>
-            <p className="text-[0.6875rem] font-medium uppercase tracking-wider text-text-tertiary">Online</p>
+            <p className="text-[0.6875rem] font-medium uppercase tracking-wider text-text-tertiary">{tr("a.54f664c70c")}</p>
             <p className="text-lg font-semibold tabular-nums text-text">{upCount}</p>
           </div>
         </div>
         <div className="card flex items-center gap-3 p-4">
           <span className="flex size-9 items-center justify-center rounded-full bg-danger-soft"><AlertTriangle className="size-4.5 text-danger" /></span>
           <div>
-            <p className="text-[0.6875rem] font-medium uppercase tracking-wider text-text-tertiary">Offline</p>
+            <p className="text-[0.6875rem] font-medium uppercase tracking-wider text-text-tertiary">{tr("a.8d9da4bc0e")}</p>
             <p className="text-lg font-semibold tabular-nums text-text">{downCount}</p>
           </div>
         </div>
         <div className="card flex items-center gap-3 p-4">
           <span className="flex size-9 items-center justify-center rounded-full bg-accent-soft"><Activity className="size-4.5 text-accent" /></span>
           <div>
-            <p className="text-[0.6875rem] font-medium uppercase tracking-wider text-text-tertiary">Total monitored</p>
+            <p className="text-[0.6875rem] font-medium uppercase tracking-wider text-text-tertiary">{tr("a.e20825ebcb")}</p>
             <p className="text-lg font-semibold tabular-nums text-text">{data?.monitors.length ?? 0}</p>
           </div>
         </div>
       </div>
 
       <div className="mb-5 w-full max-w-xs">
-        <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search sites…" icon={<Search />} />
+        <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={tr("a.2123f92842")} icon={<Search />} />
       </div>
 
       {loading && !data ? (
@@ -380,9 +380,9 @@ export default function MonitoringPage() {
       ) : monitors.length === 0 ? (
         <EmptyState
           icon={Globe}
-          title={query ? "No sites match your search" : "No monitored sites"}
-          description={query ? "Try a different search term." : "Add your first site — Home Ritm will check it around the clock and alert you about downtime."}
-          action={!query ? <Button onClick={() => { setEditing(null); setDialogOpen(true); }}><Plus /> Add site</Button> : undefined}
+          title={query ? tr("a.dbcda8e7c6") : tr("a.0fb417cad4")}
+          description={query ? tr("a.7f51a220d2") : tr("a.e556c28713")}
+          action={!query ? <Button onClick={() => { setEditing(null); setDialogOpen(true); }}><Plus />{tr("a.c9bf00d6ab")}</Button> : undefined}
         />
       ) : (
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
@@ -410,8 +410,8 @@ export default function MonitoringPage() {
         open={!!deleting}
         onOpenChange={(v) => !v && setDeleting(null)}
         title={`Delete monitor "${deleting?.name}"?`}
-        description="Check history and incidents for this site will be permanently removed."
-        confirmLabel="Delete monitor"
+        description={tr("a.c2def5d44d")}
+        confirmLabel={tr("a.f9fcefd002")}
         destructive
         loading={deleteLoading}
         onConfirm={deleteMonitor}

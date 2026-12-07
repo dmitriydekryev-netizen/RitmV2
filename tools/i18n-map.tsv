@@ -1,0 +1,444 @@
+24 hours	24 часа
+30 days	30 дней
+7 days	7 дней
+90 days	90 дней
+1 day	1 день
+3 days	3 дня
+14 days	14 дней
+A new kanban board with default columns.	Новая канбан-доска со столбцами по умолчанию.
+Actions will appear here as your team works.	Здесь появятся действия по мере работы команды.
+Activity log	Журнал активности
+Add a more detailed description…	Добавьте подробное описание…
+Add an active team member to this project.	Добавьте активного участника команды в этот проект.
+Add an item	Добавить пункт
+Add site to monitoring	Добавить сайт в мониторинг
+Add team member	Добавить участника
+Add to favorites	В избранное
+Add your first site — Home Ritm will check it around the clock and alert you about downtime.	Добавьте первый сайт — Home Ritm будет проверять его круглосуточно и оповестит о простоях.
+Added monitored site	Сайт добавлен в мониторинг
+Added project member	Участник добавлен в проект
+All caught up	Всё просмотрено
+All columns and tasks on this board will be permanently deleted. This action cannot be undone.	Все столбцы и задачи на этой доске будут удалены безвозвратно. Это действие нельзя отменить.
+All columns and tasks will be permanently deleted. This action cannot be undone.	Все столбцы и задачи будут удалены безвозвратно. Это действие нельзя отменить.
+All devices except this one will be signed out immediately.	Все устройства, кроме этого, будут немедленно разлогинены.
+All notifications marked as read	Все уведомления прочитаны
+All users	Все пользователи
+Application settings saved	Настройки платформы сохранены
+Archived	В архиве
+Archive	Архивировать
+Archived board	Доска заархивирована
+Attached a file	Файл прикреплён
+Audit trail of all significant actions across the platform. Entries are append-only.	Журнал всех значимых действий на платформе. Записи нельзя изменить.
+Avatar updated	Аватар обновлён
+Back to boards	К доскам
+Back to monitoring	К мониторингу
+Back to projects	К проектам
+Back to wiki	К вики
+Board	Доска
+Board name	Название доски
+Board not found	Доска не найдена
+Board archived	Доска заархивирована
+Board created	Доска создана
+Board deleted	Доска удалена
+Board restored	Доска восстановлена
+Board updated	Доска обновлена
+Boards	Доски
+Blocked	Заблокированные
+Block	Заблокировать
+Unblock	Разблокировать
+Categories are created by administrators in the wiki settings.	Категории создаются администраторами в настройках вики.
+Categories	Категории
+Category	Категория
+Certificate problem	Проблема с сертификатом
+Changed password	Пароль изменён
+Changed role	Роль изменена
+Changed settings	Настройки изменены
+Check completed	Проверка завершена
+Check failed	Проверка не удалась
+Check history	История проверок
+Check history and incidents for this site will be permanently removed.	История проверок и инцидентов этого сайта будет удалена безвозвратно.
+Check interval	Интервал проверок
+Check now	Проверить сейчас
+Checked at	Проверено
+Checking your invitation…	Проверяем ваше приглашение…
+Column name	Название столбца
+Completed	Завершено
+Copy	Копировать
+Create a kanban board to organize tasks with drag & drop.	Создайте канбан-доску для задач с перетаскиванием.
+Create an invitation to onboard a new teammate with a personal link.	Создайте приглашение, чтобы добавить нового коллегу по личной ссылке.
+Create board	Создать доску
+Create invitation	Создать приглашение
+Create invite link	Создать ссылку-приглашение
+Create page	Создать страницу
+Create project	Создать проект
+Create task	Создать задачу
+Create the first page to start building your knowledge base.	Создайте первую страницу, чтобы начать базу знаний.
+Create wiki page	Создать страницу вики
+Create your first project to start organizing the work.	Создайте первый проект, чтобы начать организацию работы.
+Created	Создано
+Created by	Создал
+Created board	Доска создана
+Created column	Столбец создан
+Created project	Проект создан
+Created task	Задача создана
+Created wiki page	Страница вики создана
+Current	Текущая
+Current password	Текущий пароль
+Deadline soon	Скоро срок
+Delete	Удалить
+Delete board	Удалить доску
+Delete column	Удалить столбец
+Delete monitor	Удалить мониторинг
+Delete page	Удалить страницу
+Delete project	Удалить проект
+Delete user	Удалить пользователя
+Deleted board	Доска удалена
+Deleted column	Столбец удалён
+Deleted monitor	Мониторинг удалён
+Deleted project	Проект удалён
+Deleted task	Задача удалена
+Deleted user	Пользователь удалён
+Deleted wiki page	Страница вики удалена
+Description	Описание
+Desktop browser	Браузер на ПК
+Devices signed in to your account.	Устройства, вошедшие в ваш аккаунт.
+Done	Готово
+Double-click to rename	Двойной клик — переименовать
+Due date	Срок
+Due-soon and overdue task reminders	Напоминания о приближающихся и просроченных задачах
+Duration	Длительность
+Edit	Редактировать
+Edit board	Изменить доску
+Edit history	История изменений
+Edit monitor	Изменить мониторинг
+Edit project	Изменить проект
+Edited wiki page	Страница вики изменена
+Email	Email
+Email (optional)	Email (необязательно)
+Enable Telegram delivery	Включить отправку в Telegram
+Error	Ошибка
+Everything that needs your attention — tasks, deadlines, site monitoring and system events.	Всё, что требует внимания: задачи, сроки, мониторинг сайтов и системные события.
+Every 15 minutes	Каждые 15 минут
+Every 30 minutes	Каждые 30 минут
+Every 5 minutes	Каждые 5 минут
+Every 6 hours	Каждые 6 часов
+Every hour	Каждый час
+Every minute	Каждую минуту
+Daily	Ежедневно
+Expected HTTP status	Ожидаемый HTTP-статус
+Expected status	Ожидаемый статус
+Expires	Истекает
+Fail	Сбой
+Favorites	Избранное
+Favorite	В избранное
+Favorited	В избранном
+File attached	Файл прикреплён
+First name	Имя
+Forward important alerts to Telegram through your bot.	Пересылайте важные оповещения в Telegram через вашего бота.
+Global defaults for all users. Super Admin only.	Глобальные настройки для всех пользователей. Только Супер-админ.
+Go to profile settings	Перейти в настройки профиля
+Heading 1	Заголовок 1
+High	Высокий
+Initial content	Начальное содержимое
+Internal knowledge base — documentation, guides and processes.	Внутренняя база знаний: документация, руководства и процессы.
+Interval	Интервал
+Invitation	Приглашение
+Invitation created	Приглашение создано
+Invitation revoked	Приглашение отозвано
+Invitation unavailable	Приглашение недоступно
+Invitations	Приглашения
+Invite link copied	Ссылка-приглашение скопирована
+Invite link validity (days)	Срок действия ссылки (дней)
+Invite teammate	Пригласить коллегу
+Invited	Приглашён
+Invited teammate	Коллега приглашён
+It may have been deleted.	Возможно, он был удалён.
+Join Home Ritm	Войти в Home Ritm
+Joined the team	Вступил в команду
+Kanban board	Канбан-доска
+Kanban boards for day-to-day execution.	Канбан-доски для ежедневной работы.
+Label name	Название метки
+Last check	Последняя проверка
+Last login	Последний вход
+Last name	Фамилия
+Linked boards	Связанные доски
+Linked project	Связанный проект
+Loading board…	Загрузка доски…
+Loading monitor…	Загрузка мониторинга…
+Loading page…	Загрузка страницы…
+Loading project…	Загрузка проекта…
+Loading task…	Загрузка задачи…
+Login	Логин
+Login required	Требуется вход
+Low	Низкий
+Manage	Управление
+Manage employees, roles and module access permissions.	Управление сотрудниками, ролями и правами доступа к модулям.
+Manage your personal data, security and sessions.	Управление личными данными, безопасностью и сессиями.
+Manager	Менеджер
+Mark as completed	Отметить выполненным
+Mark useful pages with the star icon to find them here quickly.	Отмечайте полезные страницы звёздочкой, чтобы быстро найти их здесь.
+Medium	Средний
+Member added	Участник добавлен
+Member removed	Участник удалён
+Members	Участники
+Missing fields	Не заполнены поля
+Mobile device	Мобильное устройство
+Module	Модуль
+Monitor details	Детали мониторинга
+Monitor deleted	Мониторинг удалён
+Monitor not found	Мониторинг не найден
+Monitor updated	Мониторинг обновлён
+Monitoring	Мониторинг
+Monitoring paused	Мониторинг на паузе
+Monitoring resumed	Мониторинг возобновлён
+My production site	Мой продакшен-сайт
+Name	Название
+Name and URL are required.	Укажите название и URL.
+Name required	Требуется название
+New board	Новая доска
+New checklist title	Название нового чек-листа
+New comments and moves on your tasks	Новые комментарии и перемещения в ваших задачах
+New password	Новый пароль
+New task	Новая задача
+No active sessions.	Нет активных сессий.
+No activity found	Активность не найдена
+No activity yet.	Активности пока нет.
+No boards linked to this project yet.	С этим проектом пока нет досок.
+No boards match your search	Доски не найдены
+No boards yet	Досок пока нет
+No categories	Категорий нет
+No category	Без категории
+No check data for this period yet.	За этот период пока нет данных проверок.
+No checks recorded for this period.	За этот период проверок не было.
+No deadline	Без срока
+No description provided.	Описание не указано.
+No favorites yet	Избранного пока нет
+No incidents — the site has been stable. 🎉	Инцидентов нет — сайт стабилен. 🎉
+No invitations	Приглашений нет
+No monitored sites	Мониторингов нет
+No notifications	Уведомлений нет
+No project	Без проекта
+No project activity yet.	Активности по проекту пока нет.
+No projects match your filters	Проекты не найдены
+No projects yet	Проектов пока нет
+No sites match your search	Сайты не найдены
+No team members loaded.	Участники команды не загружены.
+Not checked yet	Ещё не проверялся
+Nothing found	Ничего не найдено
+Nothing to preview yet.	Предпросмотр пока пуст.
+Notifications about tasks, sites and team events will appear here.	Здесь появятся уведомления о задачах, сайтах и событиях команды.
+Notifications cleared	Уведомления очищены
+Notify when the site goes down	Уведомлять, когда сайт недоступен
+Notify when the site recovers	Уведомлять, когда сайт восстановился
+Offline	Оффлайн
+Online	Онлайн
+On hold	На паузе
+Ongoing	В процессе
+Optional	Необязательно
+Other sessions revoked	Другие сессии завершены
+Overall progress	Общий прогресс
+Overdue	Просрочено
+Owner	Владелец
+Page info	О странице
+Page created	Страница создана
+Page deleted	Страница удалена
+Page not found	Страница не найдена
+Page saved	Страница сохранена
+Page title	Название страницы
+Password	Пароль
+Password changed	Пароль изменён
+Passwords do not match	Пароли не совпадают
+Pause monitoring	Приостановить мониторинг
+Permissions updated	Права обновлены
+Planning	Планирование
+Please enter a board name.	Введите название доски.
+Please enter a page title.	Введите название страницы.
+Please enter a project name.	Введите название проекта.
+Preview	Предпросмотр
+Priority	Приоритет
+Profile	Профиль
+Profile details, password and active sessions.	Данные профиля, пароль и активные сессии.
+Profile updated	Профиль обновлён
+Progress	Прогресс
+Project	Проект
+Project name	Название проекта
+Project not found	Проект не найден
+Project archived	Проект заархивирован
+Project created	Проект создан
+Project deleted	Проект удалён
+Project restored	Проект восстановлен
+Project updated	Проект обновлён
+Projects	Проекты
+Recent activity	Последняя активность
+Register	Зарегистрировать
+Registered	Зарегистрирован
+Registration is closed — new members join by invitation only.	Регистрация закрыта — новые участники попадают только по приглашению.
+Remove from favorites	Убрать из избранного
+Removed project member	Участник удалён из проекта
+Rename column	Переименовать столбец
+Repeat new password	Повторите новый пароль
+Repeat password	Повторите пароль
+Repeat the new password correctly.	Повторите новый пароль правильно.
+Resolved	Решено
+Response	Отклик
+Response time	Время отклика
+Restore	Восстановить
+Restored board	Доска восстановлена
+Resume monitoring	Возобновить мониторинг
+Result	Результат
+Revoke	Отозвать
+Revoke all other sessions?	Завершить все остальные сессии?
+Revoke invitation	Отозвать приглашение
+Revoke invite	Отозвать приглашение
+Revoke session	Завершить сессию
+Revoke sessions	Завершить сессии
+Revoke this invitation?	Отозвать это приглашение?
+Revoke this session?	Завершить эту сессию?
+Revoked a session	Сессия завершена
+Revoked invitation	Приглашение отозвано
+Revoked sessions	Сессии завершены
+Role	Роль
+Role updated	Роль обновлена
+Save changes	Сохранить изменения
+Save permissions	Сохранить права
+Search activity…	Поиск по активности…
+Search boards…	Поиск досок…
+Search projects…	Поиск проектов…
+Search sites…	Поиск сайтов…
+Search the wiki…	Поиск по вики…
+Select a board	Выберите доску
+Select a board and enter a task title.	Выберите доску и введите название задачы.
+Send notifications to your Telegram chat	Отправлять уведомления в ваш Telegram-чат
+Session revoked	Сессия завершена
+Set up a new project for your team.	Настройте новый проект для вашей команды.
+Share the invite link with your teammate.	Поделитесь ссылкой-приглашением с коллегой.
+Signed in	Вход выполнен
+Signed out	Выход выполнен
+Site added to monitoring	Сайт добавлен в мониторинг
+Site down	Сайт недоступен
+Site recovered	Сайт восстановлен
+Site restored	Сайт восстановлен
+Site went down	Сайт стал недоступен
+Slug	Идентификатор
+SSL certificate	SSL-сертификат
+SSL certificate checks	Проверки SSL-сертификата
+SSL checks are disabled for this site.	Проверки SSL для этого сайта отключены.
+Start date	Дата начала
+Start monitoring	Запустить мониторинг
+Start writing	Начните писать
+Started	Начато
+Status	Статус
+Status change	Смена статуса
+Status code	Код статуса
+Super Admin	Супер-админ
+Task assigned	Задача назначена
+Task created	Задача создана
+Task deleted	Задача удалена
+Task not found.	Задача не найдена.
+Task saved	Задача сохранена
+Task title	Название задачи
+Team	Команда
+Team members	Участники команды
+Telegram chat ID	ID чата Telegram
+Telegram notifications	Уведомления в Telegram
+The account, sessions and personal settings will be removed. Their activity log entries are kept for the audit trail.	Аккаунт, сессии и личные настройки будут удалены. Записи журнала активности сохраняются для аудита.
+The device will be signed out immediately.	Устройство будет немедленно разлогинено.
+The page and its edit history will be permanently removed.	Страница и её история изменений будут удалены безвозвратно.
+The server checks the site in the background on the selected interval.	Сервер проверяет сайт в фоне с выбранным интервалом.
+The task is added to the selected board.	Задача добавляется на выбранную доску.
+The wiki is empty	Вики пуста
+This action cannot be undone. Linked boards stay available but lose the project link.	Это действие нельзя отменить. Связанные доски останутся, но потеряют связь с проектом.
+This invitation is invalid, expired or already used.	Это приглашение недействительно, истекло или уже использовано.
+This invitation is invalid.	Это приглашение недействительно.
+This page has no content yet.	У этой страницы пока нет содержимого.
+This permanently removes the project and its board links. Tasks on boards are kept. This action cannot be undone.	Проект и его связи с досками будут удалены безвозвратно. Задачи на досках сохранятся. Действие нельзя отменить.
+Title	Название
+Title required	Требуется название
+Total checks	Всего проверок
+Total failures	Всего сбоев
+Total monitored	Всего под наблюдением
+Try a different search query.	Попробуйте другой запрос.
+Try a different search term.	Попробуйте другой поисковый запрос.
+Try adjusting the search or filters.	Попробуйте изменить поиск или фильтры.
+Updated	Обновлено
+Updated avatar	Аватар обновлён
+Updated board	Доска обновлена
+Updated column	Столбец обновлён
+Updated monitor	Мониторинг обновлён
+Updated profile	Профиль обновлён
+Updated project	Проект обновлён
+Updated task	Задача обновлена
+Updated user	Пользователь обновлён
+Upload failed	Ошибка загрузки
+Uptime	Аптайм
+Uptime (period)	Аптайм (за период)
+Downtime (period)	Простой (за период)
+URL	URL
+User	Пользователь
+User blocked	Пользователь заблокирован
+User deleted	Пользователь удалён
+User unblocked	Пользователь разблокирован
+Valid certificate	Сертификат действителен
+Valid for	Действительно
+View	Просмотр
+Welcome to Home Ritm!	Добро пожаловать в Home Ritm!
+What is this project about?	О чём этот проект?
+What needs to be done?	Что нужно сделать?
+When a monitored site becomes unavailable	Когда отслеживаемый сайт становится недоступен
+When a monitored site is back online	Когда отслеживаемый сайт снова работает
+When a task is assigned to you	Когда задача назначается на вас
+Write	Правка
+Write a comment…	Написать комментарий…
+Write in Markdown…	Пишите на Markdown…
+You can add content right after creating the page.	Содержимое можно добавить сразу после создания страницы.
+You have no unread notifications.	У вас нет непрочитанных уведомлений.
+Your account has been created.	Ваш аккаунт создан.
+e.g. john.doe	например, ivan.ivanov
+Active	Активные
+Current	Текущая
+Account	Аккаунт
+Platform defaults	Настройки платформы
+Create invitation	Создать приглашение
+Add site	Добавить сайт
+All pages	Все страницы
+All statuses	Все статусы
+Author	Автор
+Avg response	Средний отклик
+Default monitoring interval (seconds)	Интервал мониторинга по умолчанию (сек)
+DNS	DNS
+Reason	Причина
+Save platform defaults	Сохранить настройки платформы
+Cancel	Отмена
+Confirm	Подтвердить
+Comment	Комментарий
+Search…	Поиск…
+Select…	Выберите…
+No results	Ничего не найдено
+Remove	Убрать
+Close	Закрыть
+Loading…	Загрузка…
+Create	Создать
+Save	Сохранить
+Delete	Удалить
+Edit	Редактировать
+Search	Поиск
+Actions	Действия
+Filter	Фильтр
+Apply	Применить
+Reset	Сбросить
+Retry	Повторить
+Add	Добавить
+Open	Открыть
+Settings	Настройки
+None	Пока пусто
+Today	Сегодня
+Language	Язык
+Members	Участники
+Priority	Приоритет
+Status	Статус
+Description	Описание
+Due date	Срок
+Created	Создано
+Updated	Обновлено
+Error	Ошибка
+Done	Готово

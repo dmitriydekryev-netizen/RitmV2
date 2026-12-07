@@ -11,7 +11,7 @@ import { Switch } from "@/components/ui/switch";
 import { Separator } from "@/components/ui/primitives";
 import { useToast } from "@/components/ui/toast";
 import { useTheme } from "@/components/theme-provider";
-import { useLang } from "@/lib/i18n";
+import { useLang, tr } from "@/lib/i18n";
 import { useApi } from "@/hooks/use-api";
 import { api } from "@/lib/api";
 import { cn } from "@/lib/utils";
@@ -112,7 +112,7 @@ export default function SettingsPage() {
     setSavingApp(true);
     try {
       await api.put("/api/settings", appSettings);
-      toast.success("Application settings saved");
+      toast.success(tr("a.55238c6d8f"));
     } catch (err) {
       toast.error("Could not save application settings", err instanceof Error ? err.message : undefined);
     } finally {
@@ -205,11 +205,11 @@ export default function SettingsPage() {
           <div className="flex flex-col divide-y divide-border">
             {(
               [
-                { key: "notifyTaskAssigned" as const, label: t("settings.notifAssigned"), desc: "When a task is assigned to you" },
-                { key: "notifyTaskComments" as const, label: t("settings.notifComments"), desc: "New comments and moves on your tasks" },
-                { key: "notifyDeadlines" as const, label: t("settings.notifDeadlines"), desc: "Due-soon and overdue task reminders" },
-                { key: "notifySiteDown" as const, label: t("settings.notifSiteDown"), desc: "When a monitored site becomes unavailable" },
-                { key: "notifySiteUp" as const, label: t("settings.notifSiteUp"), desc: "When a monitored site is back online" },
+                { key: "notifyTaskAssigned" as const, label: t("settings.notifAssigned"), desc: tr("a.a4bf8b87a4") },
+                { key: "notifyTaskComments" as const, label: t("settings.notifComments"), desc: tr("a.ed95caf747") },
+                { key: "notifyDeadlines" as const, label: t("settings.notifDeadlines"), desc: tr("a.76c11b430a") },
+                { key: "notifySiteDown" as const, label: t("settings.notifSiteDown"), desc: tr("a.e4bef980c7") },
+                { key: "notifySiteUp" as const, label: t("settings.notifSiteUp"), desc: tr("a.b30b4b5f82") },
               ]
             ).map((row) => (
               <label key={row.key} className="flex cursor-pointer items-center justify-between gap-4 py-3.5">
@@ -229,8 +229,8 @@ export default function SettingsPage() {
         {/* Telegram */}
         <SectionCard
           icon={Globe}
-          title="Telegram notifications"
-          description="Forward important alerts to Telegram through your bot."
+          title={tr("a.0f026cfdc5")}
+          description={tr("a.0462952e61")}
         >
           <div className="flex flex-col gap-4">
             {!settingsApi.data?.telegramConfigured && (
@@ -240,8 +240,8 @@ export default function SettingsPage() {
             )}
             <label className="flex cursor-pointer items-center justify-between gap-4">
               <div>
-                <p className="text-[0.8125rem] font-medium text-text">Enable Telegram delivery</p>
-                <p className="text-[0.75rem] text-text-secondary">Send notifications to your Telegram chat</p>
+                <p className="text-[0.8125rem] font-medium text-text">{tr("a.416e17b1eb")}</p>
+                <p className="text-[0.75rem] text-text-secondary">{tr("a.85c18b6754")}</p>
               </div>
               <Switch
                 checked={prefs.telegramNotifications}
@@ -249,7 +249,7 @@ export default function SettingsPage() {
               />
             </label>
             <div className="flex flex-col gap-1.5">
-              <label className="text-[0.8125rem] font-medium">Telegram chat ID</label>
+              <label className="text-[0.8125rem] font-medium">{tr("a.ffae2956d2")}</label>
               <Input
                 value={telegramChatId}
                 onChange={(e) => setTelegramChatId(e.target.value)}
@@ -267,12 +267,12 @@ export default function SettingsPage() {
         {isSuperAdmin && (
           <SectionCard
             icon={Shield}
-            title="Platform defaults"
-            description="Global defaults for all users. Super Admin only."
+            title={tr("a.0c3b7f7519")}
+            description={tr("a.2056ad50b2")}
           >
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="flex flex-col gap-1.5">
-                <label className="text-[0.8125rem] font-medium">Default monitoring interval (seconds)</label>
+                <label className="text-[0.8125rem] font-medium">{tr("a.68e1481b77")}</label>
                 <Input
                   type="number"
                   min={60}
@@ -282,7 +282,7 @@ export default function SettingsPage() {
                 />
               </div>
               <div className="flex flex-col gap-1.5">
-                <label className="text-[0.8125rem] font-medium">Invite link validity (days)</label>
+                <label className="text-[0.8125rem] font-medium">{tr("a.6646a4ed5d")}</label>
                 <Input
                   type="number"
                   min={1}
@@ -294,8 +294,7 @@ export default function SettingsPage() {
             </div>
             <div className="mt-4">
               <Button variant="secondary" loading={savingApp} onClick={() => void saveAppSettings()}>
-                <Save /> Save platform defaults
-              </Button>
+                <Save />{tr("a.c594e74ea9")}</Button>
             </div>
           </SectionCard>
         )}
@@ -304,10 +303,10 @@ export default function SettingsPage() {
         <SectionCard
           icon={User}
           title="Account"
-          description="Profile details, password and active sessions."
+          description={tr("a.d6a6662de0")}
         >
           <Button asChild variant="secondary">
-            <Link href="/profile">Go to profile settings</Link>
+            <Link href="/profile">{tr("a.81679a0897")}</Link>
           </Button>
         </SectionCard>
       </div>

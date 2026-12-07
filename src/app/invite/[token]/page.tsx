@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { tr } from "@/lib/i18n";
 import { useParams, useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { Activity, AlertTriangle, Check, Lock, User } from "lucide-react";
@@ -40,7 +41,7 @@ export default function AcceptInvitePage() {
         const res = await api.get<InviteInfo>(`/api/invite/${params.token}`);
         setInvite(res.invite);
       } catch (err) {
-        setError(err instanceof ApiRequestError ? err.message : "This invitation is invalid.");
+        setError(err instanceof ApiRequestError ? err.message : tr("a.63e02a4c69"));
       } finally {
         setLoading(false);
       }
@@ -50,7 +51,7 @@ export default function AcceptInvitePage() {
   async function accept(e: React.FormEvent) {
     e.preventDefault();
     if (password !== confirm) {
-      toast.warning("Passwords do not match");
+      toast.warning(tr("a.867cee98fd"));
       return;
     }
     setSubmitting(true);
@@ -61,7 +62,7 @@ export default function AcceptInvitePage() {
         lastName: lastName.trim(),
         password,
       });
-      toast.success("Welcome to Home Ritm!", "Your account has been created.");
+      toast.success(tr("a.36c5a77bad"), tr("a.4b0afa9e8d"));
       router.replace("/overview");
       router.refresh();
     } catch (err) {
@@ -89,9 +90,9 @@ export default function AcceptInvitePage() {
             <Activity className="size-6" strokeWidth={2.2} />
           </div>
           <div>
-            <h1 className="text-[1.375rem] font-semibold tracking-[-0.025em] text-text">Join Home Ritm</h1>
+            <h1 className="text-[1.375rem] font-semibold tracking-[-0.025em] text-text">{tr("a.88cf2ab6c7")}</h1>
             <p className="mt-1 text-[0.8125rem] text-text-secondary">
-              {loading ? "Checking your invitation…" : invite ? `You were invited as ${ROLE_LABELS[invite.role] ?? invite.role}` : "Invitation"}
+              {loading ? tr("a.55bd52251d") : invite ? `You were invited as ${ROLE_LABELS[invite.role] ?? invite.role}` : "Invitation"}
             </p>
           </div>
         </div>
@@ -104,8 +105,8 @@ export default function AcceptInvitePage() {
               <span className="flex size-11 items-center justify-center rounded-full bg-danger-soft">
                 <AlertTriangle className="size-5 text-danger" />
               </span>
-              <p className="text-[0.9375rem] font-semibold text-text">Invitation unavailable</p>
-              <p className="text-[0.8125rem] text-text-secondary">{error ?? "This invitation is invalid, expired or already used."}</p>
+              <p className="text-[0.9375rem] font-semibold text-text">{tr("a.c2ded56475")}</p>
+              <p className="text-[0.8125rem] text-text-secondary">{error ?? tr("a.cb02303a5a")}</p>
             </div>
           ) : (
             <form onSubmit={accept} className="flex flex-col gap-4">
@@ -116,20 +117,20 @@ export default function AcceptInvitePage() {
               </div>
 
               <div className="flex flex-col gap-1.5">
-                <label className="text-[0.8125rem] font-medium">First name</label>
+                <label className="text-[0.8125rem] font-medium">{tr("a.20db0bfeec")}</label>
                 <Input value={firstName} onChange={(e) => setFirstName(e.target.value)} icon={<User />} required autoFocus />
               </div>
               <div className="flex flex-col gap-1.5">
-                <label className="text-[0.8125rem] font-medium">Last name</label>
+                <label className="text-[0.8125rem] font-medium">{tr("a.8d3f5eff9c")}</label>
                 <Input value={lastName} onChange={(e) => setLastName(e.target.value)} />
               </div>
               <div className="flex flex-col gap-1.5">
-                <label className="text-[0.8125rem] font-medium">Password</label>
+                <label className="text-[0.8125rem] font-medium">{tr("a.dc647eb65e")}</label>
                 <Input type="password" value={password} onChange={(e) => setPassword(e.target.value)} icon={<Lock />} required minLength={10} />
                 <p className="text-[0.6875rem] text-text-tertiary">At least 10 characters with letters and digits.</p>
               </div>
               <div className="flex flex-col gap-1.5">
-                <label className="text-[0.8125rem] font-medium">Repeat password</label>
+                <label className="text-[0.8125rem] font-medium">{tr("a.c1379f85e8")}</label>
                 <Input type="password" value={confirm} onChange={(e) => setConfirm(e.target.value)} icon={<Lock />} required />
               </div>
 

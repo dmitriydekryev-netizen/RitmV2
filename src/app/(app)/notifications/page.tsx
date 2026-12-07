@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { tr } from "@/lib/i18n";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -29,13 +30,13 @@ import { cn, formatDateTime, formatRelative } from "@/lib/utils";
 import type { NotificationDto } from "@/lib/types";
 
 const TYPE_META: Record<string, { icon: React.ElementType; label: string; className: string }> = {
-  task_assigned: { icon: Zap, label: "Task assigned", className: "text-info bg-info-soft" },
-  task_status: { icon: Check, label: "Status change", className: "text-info bg-info-soft" },
+  task_assigned: { icon: Zap, label: tr("a.c1f9b863ee"), className: "text-info bg-info-soft" },
+  task_status: { icon: Check, label: tr("a.fb29b9e9e6"), className: "text-info bg-info-soft" },
   task_comment: { icon: MessageSquare, label: "Comment", className: "text-info bg-info-soft" },
-  task_due_soon: { icon: AlertTriangle, label: "Deadline soon", className: "text-warning bg-warning-soft" },
+  task_due_soon: { icon: AlertTriangle, label: tr("a.8f80debbb8"), className: "text-warning bg-warning-soft" },
   task_overdue: { icon: AlertTriangle, label: "Overdue", className: "text-danger bg-danger-soft" },
-  site_down: { icon: Globe, label: "Site down", className: "text-danger bg-danger-soft" },
-  site_up: { icon: Globe, label: "Site restored", className: "text-success bg-success-soft" },
+  site_down: { icon: Globe, label: tr("a.b25b87fe4b"), className: "text-danger bg-danger-soft" },
+  site_up: { icon: Globe, label: tr("a.f38fb3357a"), className: "text-success bg-success-soft" },
   project_invite: { icon: UserPlus, label: "Project", className: "text-accent bg-accent-soft" },
   user_invited: { icon: UserPlus, label: "Team", className: "text-accent bg-accent-soft" },
   system: { icon: Info, label: "System", className: "text-text-secondary bg-surface-3" },
@@ -65,7 +66,7 @@ export default function NotificationsPage() {
   async function markAllRead() {
     try {
       await api.post("/api/notifications/read-all");
-      toast.success("All notifications marked as read");
+      toast.success(tr("a.0153277dcf"));
       void refetch();
     } catch {
       /* silent */
@@ -75,7 +76,7 @@ export default function NotificationsPage() {
   async function clearAll() {
     try {
       await api.delete("/api/notifications");
-      toast.success("Notifications cleared");
+      toast.success(tr("a.3a576850a5"));
       void refetch();
     } catch {
       /* silent */
@@ -86,7 +87,7 @@ export default function NotificationsPage() {
     <>
       <PageHeader
         title="Notifications"
-        description="Everything that needs your attention — tasks, deadlines, site monitoring and system events."
+        description={tr("a.89c802861f")}
         actions={
           <>
             <Button variant="secondary" onClick={() => void markAllRead()} disabled={unreadRows.length === 0}>
@@ -113,11 +114,11 @@ export default function NotificationsPage() {
           ) : visible.length === 0 ? (
             <EmptyState
               icon={tab === "unread" ? CheckCheck : BellOff}
-              title={tab === "unread" ? "All caught up" : "No notifications"}
+              title={tab === "unread" ? tr("a.05f7e0091f") : tr("a.6b7245c98e")}
               description={
                 tab === "unread"
-                  ? "You have no unread notifications."
-                  : "Notifications about tasks, sites and team events will appear here."
+                  ? tr("a.e767f6956a")
+                  : tr("a.30ec3c83bb")
               }
             />
           ) : (
