@@ -76,7 +76,7 @@ docker compose up -d --build
 
 | Переменная | Обязательна | Значение |
 | --- | --- | --- |
-| `DATABASE_URL` | да | строка подключения к вашей облачной БД (с `?sslmode=require`) |
+| `DATABASE_URL` | да | строка подключения к вашей облачной БД (с `?sslmode=require`); если база создана через интеграцию Vercel Postgres/Neon, подхватывается и её `POSTGRES_URL` |
 | `SESSION_SECRET` | да | `openssl rand -hex 32` |
 | `APP_URL` | да | публичный URL деплоя, напр. `https://ваш-проект.vercel.app` |
 | `CRON_SECRET` | для мониторинга | любая случайная строка — защита cron-эндпоинта |
