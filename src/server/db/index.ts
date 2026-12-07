@@ -1,5 +1,5 @@
 import { drizzle } from "drizzle-orm/node-postgres";
-import { Pool } from "pg";
+import { Pool, type PoolConfig } from "pg";
 import type { SQL } from "drizzle-orm";
 import * as schema from "./schema";
 
@@ -7,6 +7,57 @@ const globalForDb = globalThis as unknown as {
   __ritmPool?: Pool;
   __ritmDb?: Db;
 };
+
+/** Thrown when the server cannot reach its database configuration. */
+export class DatabaseConfigError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "DatabaseConfigError";
+  }
+}
+
+const LOCAL_HOSTS = new Set(["localhost", "127.0.0.1", "::1", "0.0.0.0"]);
+
+/**
+ * Builds a pg Pool configuration for both local development and managed
+ * serverless Postgres (Neon, Supabase, Vercel Postgres…): non-local hosts
+ * get TLS with `rejectUnauthorized: false` (managed providers use certs that
+ * are not in the system CA store), unless explicitly disabled via sslmode.
+ */
+export function poolConfigFromUrl(connectionString: string): PoolConfig {
+  let parsed: URL;
+  try {
+    parsed = new URL(connectionString);
+  } catch {
+    throw new DatabaseConfigError("DATABASE_URL is not a valid connection string.");
+  }
+  const isLocal = LOCAL_HOSTS.has(parsed.hostname);
+  const sslmode = parsed.searchParams.get("sslmode") ?? process.env.PGSSLMODE;
+  const config: PoolConfig = {
+    connectionString,
+    max: 10,
+    idleTimeoutMillis: 30_000,
+    connectionTimeoutMillis: 15_000,
+  };
+  if (!isLocal && sslmode !== "disable") {
+    config.ssl = { rejectUnauthorized: false };
+  }
+  return config;
+}
+
+export function createAppPool(connectionString?: string): Pool {
+  const url = connectionString ?? process.env.DATABASE_URL;
+  if (!url) {
+    throw new DatabaseConfigError(
+      "DATABASE_URL is not set — the server has no database to connect to."
+    );
+  }
+  const pool = new Pool(poolConfigFromUrl(url));
+  pool.on("error", (err) => {
+    console.error("[db] unexpected pool error:", err.message);
+  });
+  return pool;
+}
 
 type DbBase = ReturnType<typeof createDb>;
 
@@ -19,20 +70,7 @@ export type Db = Omit<DbBase, "execute"> & {
 };
 
 function createDb() {
-  const connectionString = process.env.DATABASE_URL;
-  if (!connectionString) {
-    throw new Error("DATABASE_URL is not set. Copy .env.example to .env and configure it.");
-  }
-  const pool = new Pool({
-    connectionString,
-    max: 10,
-    idleTimeoutMillis: 30_000,
-    connectionTimeoutMillis: 10_000,
-  });
-  pool.on("error", (err) => {
-    console.error("[db] unexpected pool error:", err.message);
-  });
-  return drizzle(pool, { schema });
+  return drizzle(createAppPool(), { schema });
 }
 
 function wrap(db: DbBase): Db {

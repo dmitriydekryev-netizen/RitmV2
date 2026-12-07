@@ -5,7 +5,7 @@
   "description": "Home Ritm — closed internal work platform for projects, kanban, monitoring, wiki and team collaboration.",
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "node scripts/prepare-build.mjs && next build",
     "start": "next start",
     "db:up": "node scripts/dev-db.mjs up",
     "db:down": "node scripts/dev-db.mjs down",
