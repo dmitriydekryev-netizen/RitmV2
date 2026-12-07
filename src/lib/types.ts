@@ -42,6 +42,7 @@ export interface MeDto {
   access: Record<AccessModule, { view: boolean; manage: boolean }>;
   settings: {
     theme: string;
+    language: string;
     notifyTaskAssigned: boolean;
     notifyTaskComments: boolean;
     notifyDeadlines: boolean;

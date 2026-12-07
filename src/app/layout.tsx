@@ -2,6 +2,9 @@ import type { Metadata, Viewport } from "next";
 import { cookies } from "next/headers";
 import { ToastProvider } from "@/components/ui/toast";
 import { ThemeProvider } from "@/components/theme-provider";
+import { LanguageProvider, type Lang } from "@/lib/i18n";
+import "@fontsource-variable/plus-jakarta-sans";
+import "@fontsource-variable/jetbrains-mono";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -25,12 +28,15 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const cookieStore = await cookies();
   const cookieTheme = cookieStore.get("ritm_theme")?.value;
   const theme = cookieTheme === "light" ? "light" : "dark";
+  const lang: Lang = cookieStore.get("ritm_lang")?.value === "en" ? "en" : "ru";
 
   return (
-    <html lang="en" className={theme === "dark" ? "dark" : "light"} suppressHydrationWarning>
+    <html lang={lang} className={theme === "dark" ? "dark" : "light"} suppressHydrationWarning>
       <body className="min-h-screen antialiased">
         <ThemeProvider initialTheme={theme}>
-          <ToastProvider>{children}</ToastProvider>
+          <LanguageProvider initialLang={lang}>
+            <ToastProvider>{children}</ToastProvider>
+          </LanguageProvider>
         </ThemeProvider>
       </body>
     </html>

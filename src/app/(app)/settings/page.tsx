@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { Bell, Globe, Monitor, Moon, Palette, Save, Shield, Sun, User } from "lucide-react";
+import { Bell, Globe, Languages, Monitor, Moon, Palette, Save, Shield, Sun, User } from "lucide-react";
 import { PageHeader } from "@/components/layout/app-shell";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -11,6 +11,7 @@ import { Switch } from "@/components/ui/switch";
 import { Separator } from "@/components/ui/primitives";
 import { useToast } from "@/components/ui/toast";
 import { useTheme } from "@/components/theme-provider";
+import { useLang } from "@/lib/i18n";
 import { useApi } from "@/hooks/use-api";
 import { api } from "@/lib/api";
 import { cn } from "@/lib/utils";
@@ -59,6 +60,7 @@ function SectionCard({
 export default function SettingsPage() {
   const toast = useToast();
   const { theme, setTheme } = useTheme();
+  const { t, lang, setLang } = useLang();
   const meApi = useApi<MeDto>("/api/auth/me");
   const settingsApi = useApi<SettingsPayload>("/api/settings");
 
@@ -98,7 +100,7 @@ export default function SettingsPage() {
     try {
       await api.patch("/api/settings", prefs);
       await api.patch("/api/profile", { telegramChatId });
-      toast.success("Settings saved");
+      toast.success(t("settings.saved"));
     } catch (err) {
       toast.error("Could not save settings", err instanceof Error ? err.message : undefined);
     } finally {
@@ -121,11 +123,11 @@ export default function SettingsPage() {
   return (
     <>
       <PageHeader
-        title="Settings"
-        description="Personalize Home Ritm — appearance, notifications and platform defaults."
+        title={t("settings.title")}
+        description={t("settings.subtitle")}
         actions={
           <Button loading={saving} onClick={() => void savePrefs()}>
-            <Save /> Save changes
+            <Save /> {t("common.save")}
           </Button>
         }
       />
@@ -134,56 +136,80 @@ export default function SettingsPage() {
         {/* Appearance */}
         <SectionCard
           icon={Palette}
-          title="Appearance"
-          description="Choose how Home Ritm looks. Your theme follows your account across devices."
+          title={t("settings.appearance")}
+          description={t("settings.themeDesc")}
         >
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {(
               [
-                { value: "dark", label: "Dark", desc: "Graphite surfaces with red accents", icon: Moon },
-                { value: "light", label: "Light", desc: "Clean white with red accents", icon: Sun },
+                { value: "dark", label: t("header.dark"), desc: t("settings.themeDarkDesc"), icon: Moon },
+                { value: "light", label: t("header.light"), desc: t("settings.themeLightDesc"), icon: Sun },
               ] as const
-            ).map((t) => (
+            ).map((opt) => (
               <button
-                key={t.value}
-                onClick={() => setTheme(t.value)}
+                key={opt.value}
+                onClick={() => setTheme(opt.value)}
                 className={cn(
-                  "flex items-center gap-3 rounded-[11px] border p-4 text-left transition-colors",
-                  theme === t.value ? "border-accent bg-accent-soft" : "border-border hover:border-border-strong"
+                  "flex items-center gap-3 rounded-[11px] border p-4 text-left transition-all hover:-translate-y-[1px]",
+                  theme === opt.value ? "border-accent bg-accent-soft" : "border-border hover:border-border-strong"
                 )}
               >
                 <span
                   className={cn(
                     "flex size-10 items-center justify-center rounded-[10px]",
-                    theme === t.value ? "bg-accent text-white" : "bg-surface-2 text-text-secondary"
+                    theme === opt.value ? "gradient-brand text-white" : "bg-surface-2 text-text-secondary"
                   )}
                 >
-                  <t.icon className="size-5" />
+                  <opt.icon className="size-5" />
                 </span>
                 <div>
-                  <p className="text-[0.875rem] font-semibold text-text">{t.label} mode</p>
-                  <p className="text-[0.75rem] text-text-secondary">{t.desc}</p>
+                  <p className="text-[0.875rem] font-semibold text-text">{opt.label}</p>
+                  <p className="text-[0.75rem] text-text-secondary">{opt.desc}</p>
                 </div>
-                {theme === t.value && <Badge variant="accent" className="ml-auto">Active</Badge>}
+                {theme === opt.value && <Badge variant="accent" className="ml-auto">{t("status.active")}</Badge>}
               </button>
             ))}
+          </div>
+
+          {/* Language */}
+          <div className="mt-4">
+            <p className="mb-2 text-[0.8125rem] font-medium text-text">{t("common.language")}</p>
+            <div className="flex gap-2">
+              {(["ru", "en"] as const).map((code) => (
+                <button
+                  key={code}
+                  onClick={() => setLang(code)}
+                  className={cn(
+                    "flex items-center gap-2 rounded-[10px] border px-4 py-2.5 text-[0.8125rem] font-medium transition-all hover:-translate-y-[1px]",
+                    lang === code
+                      ? "border-accent bg-accent-soft text-accent-soft-text"
+                      : "border-border text-text-secondary hover:border-border-strong"
+                  )}
+                >
+                  <Languages className="size-4" />
+                  {code === "ru" ? "Русский" : "English"}
+                  {lang === code && <Badge variant="accent">{t("status.active")}</Badge>}
+                </button>
+              ))}
+            </div>
+            <p className="mt-1.5 text-[0.75rem] text-text-tertiary">{t("settings.languageDesc")}</p>
           </div>
         </SectionCard>
 
         {/* Notifications */}
         <SectionCard
           icon={Bell}
-          title="Notifications"
-          description="Control which events create notifications for you."
+          title={t("settings.notifications")}
+          description={t("settings.notificationsDesc")}
         >
           <div className="flex flex-col divide-y divide-border">
             {(
               [
-                { key: "notifyTaskAssigned" as const, label: "Task assignments", desc: "When a task is assigned to you" },
-                { key: "notifyTaskComments" as const, label: "Comments and status changes", desc: "New comments and moves on your tasks" },
-                { key: "notifyDeadlines" as const, label: "Deadlines", desc: "Due-soon and overdue task reminders" },
-                { key: "notifySiteDown" as const, label: "Site downtime", desc: "When a monitored site becomes unavailable" },
-                { key: "notifySiteUp" as const, label: "Site recovery", desc: "When a monitored site is back online" },
+                { key: "notifyTaskAssigned" as const, label: t("settings.notifAssigned"), desc: "When a task is assigned to you" },
+                { key: "notifyTaskComments" as const, label: t("settings.notifComments"), desc: "New comments and moves on your tasks" },
+                { key: "notifyDeadlines" as const, label: t("settings.notifDeadlines"), desc: "Due-soon and overdue task reminders" },
+                { key: "notifySiteDown" as const, label: t("settings.notifSiteDown"), desc: "When a monitored site becomes unavailable" },
+                { key: "notifySiteUp" as const, label: t("settings.notifSiteUp"), desc: "When a monitored site is back online" },
               ]
             ).map((row) => (
               <label key={row.key} className="flex cursor-pointer items-center justify-between gap-4 py-3.5">

@@ -18,38 +18,47 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useLang } from "@/lib/i18n";
 import type { AccessModule, MeDto } from "@/lib/types";
 
 interface NavItem {
   href: string;
-  label: string;
+  labelKey: string;
   icon: LucideIcon;
   module?: AccessModule;
 }
 
 const NAV_ITEMS: NavItem[] = [
-  { href: "/overview", label: "Overview", icon: LayoutDashboard },
-  { href: "/projects", label: "Projects", icon: FolderKanban, module: "projects" },
-  { href: "/boards", label: "Boards", icon: LayoutGrid, module: "boards" },
-  { href: "/monitoring", label: "Monitoring", icon: Globe, module: "monitoring" },
-  { href: "/wiki", label: "Wiki", icon: BookOpen, module: "wiki" },
-  { href: "/team", label: "Team", icon: Users, module: "team" },
-  { href: "/activity", label: "Activity", icon: Activity, module: "activity" },
-  { href: "/notifications", label: "Notifications", icon: Bell },
-  { href: "/settings", label: "Settings", icon: Settings, module: "settings" },
+  { href: "/overview", labelKey: "nav.overview", icon: LayoutDashboard },
+  { href: "/projects", labelKey: "nav.projects", icon: FolderKanban, module: "projects" },
+  { href: "/boards", labelKey: "nav.boards", icon: LayoutGrid, module: "boards" },
+  { href: "/monitoring", labelKey: "nav.monitoring", icon: Globe, module: "monitoring" },
+  { href: "/wiki", labelKey: "nav.wiki", icon: BookOpen, module: "wiki" },
+  { href: "/team", labelKey: "nav.team", icon: Users, module: "team" },
+  { href: "/activity", labelKey: "nav.activity", icon: Activity, module: "activity" },
+  { href: "/notifications", labelKey: "nav.notifications", icon: Bell },
+  { href: "/settings", labelKey: "nav.settings", icon: Settings, module: "settings" },
 ];
 
+const ROLE_KEYS: Record<string, string> = {
+  super_admin: "role.superAdmin",
+  admin: "role.admin",
+  manager: "role.manager",
+  employee: "role.employee",
+};
+
 function BrandMark({ compact = false }: { compact?: boolean }) {
+  const { t } = useLang();
   return (
     <Link href="/overview" className="flex items-center gap-2.5 px-1 select-none">
-      <div className="flex size-8 shrink-0 items-center justify-center rounded-[9px] bg-accent text-white shadow-sm">
+      <div className="gradient-brand flex size-8 shrink-0 items-center justify-center rounded-[9px] text-white shadow-[0_4px_12px_-2px_rgba(217,44,56,0.5)]">
         <Activity className="size-4.5" strokeWidth={2.3} />
       </div>
       {!compact && (
         <div className="flex flex-col leading-none">
           <span className="text-[0.9375rem] font-semibold tracking-[-0.02em] text-text">Home Ritm</span>
           <span className="mt-0.5 text-[0.625rem] font-medium uppercase tracking-[0.12em] text-text-tertiary">
-            Workspace
+            {t("brand.workspace")}
           </span>
         </div>
       )}
@@ -68,6 +77,7 @@ function NavLinks({
   compact: boolean;
   onNavigate?: () => void;
 }) {
+  const { t } = useLang();
   return (
     <nav className="flex flex-col gap-0.5 px-3">
       {NAV_ITEMS.filter((item) => {
@@ -81,7 +91,7 @@ function NavLinks({
             key={item.href}
             href={item.href}
             onClick={onNavigate}
-            title={compact ? item.label : undefined}
+            title={compact ? t(item.labelKey) : undefined}
             className={cn(
               "group relative flex items-center gap-2.5 rounded-[8px] px-2.5 py-[7px] text-[0.8125rem] font-medium transition-colors duration-150",
               active
@@ -99,7 +109,7 @@ function NavLinks({
               className={cn("size-4 shrink-0 transition-colors", active ? "text-accent" : "text-text-tertiary group-hover:text-text-secondary")}
               strokeWidth={1.9}
             />
-            {!compact && <span className="truncate">{item.label}</span>}
+            {!compact && <span className="truncate">{t(item.labelKey)}</span>}
           </Link>
         );
       })}
@@ -109,6 +119,7 @@ function NavLinks({
 
 export function Sidebar({ me }: { me: MeDto }) {
   const pathname = usePathname();
+  const { t } = useLang();
   return (
     <aside className="fixed inset-y-0 left-0 z-40 hidden w-[248px] flex-col border-r border-[var(--sidebar-border)] bg-[var(--sidebar-bg)] lg:flex">
       <div className="flex h-16 items-center px-4">
@@ -119,9 +130,9 @@ export function Sidebar({ me }: { me: MeDto }) {
       </div>
       <div className="border-t border-[var(--sidebar-border)] p-4">
         <div className="rounded-[10px] bg-surface-2 p-3">
-          <p className="text-[0.6875rem] font-medium uppercase tracking-wider text-text-tertiary">Signed in as</p>
+          <p className="text-[0.6875rem] font-medium uppercase tracking-wider text-text-tertiary">{t("sidebar.signedInAs")}</p>
           <p className="mt-1 truncate text-[0.8125rem] font-semibold text-text">{me.user.name}</p>
-          <p className="truncate text-[0.6875rem] text-text-secondary capitalize">{me.user.role.replace("_", " ")}</p>
+          <p className="truncate text-[0.6875rem] text-text-secondary">{t(ROLE_KEYS[me.user.role] ?? me.user.role)}</p>
         </div>
       </div>
     </aside>
@@ -154,6 +165,7 @@ export function MobileMenu({
   me: MeDto;
 }) {
   const pathname = usePathname();
+  const { t } = useLang();
   React.useEffect(() => {
     if (open) {
       document.body.style.overflow = "hidden";
@@ -197,7 +209,7 @@ export function MobileMenu({
             </div>
             <div className="border-t border-border p-4">
               <p className="text-[0.8125rem] font-semibold text-text">{me.user.name}</p>
-              <p className="text-[0.6875rem] text-text-secondary capitalize">{me.user.role.replace("_", " ")}</p>
+              <p className="text-[0.6875rem] text-text-secondary">{t(ROLE_KEYS[me.user.role] ?? me.user.role)}</p>
             </div>
           </motion.aside>
         </>

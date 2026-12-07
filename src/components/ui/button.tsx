@@ -5,17 +5,17 @@ import { cn } from "@/lib/utils";
 import { Spinner } from "./spinner";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[8px] text-[0.8125rem] font-medium transition-all duration-150 select-none disabled:pointer-events-none disabled:opacity-50 active:scale-[0.98] [&_svg]:pointer-events-none [&_svg]:shrink-0",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[8px] text-[0.8125rem] font-medium transition-all duration-150 select-none disabled:pointer-events-none disabled:opacity-50 active:scale-[0.97] [&_svg]:pointer-events-none [&_svg]:shrink-0",
   {
     variants: {
       variant: {
         primary:
-          "bg-accent text-accent-contrast shadow-sm hover:bg-accent-hover",
+          "gradient-brand text-white shadow-[0_1px_0_rgba(255,255,255,0.14)_inset,0_2px_8px_rgba(217,44,56,0.28)] hover:shadow-[0_8px_24px_-6px_rgba(217,44,56,0.55)] hover:-translate-y-[1px] active:translate-y-0",
         secondary:
-          "bg-surface text-text border border-border hover:bg-surface-2 hover:border-border-strong",
+          "bg-surface text-text border border-border hover:bg-surface-2 hover:border-border-strong hover:-translate-y-[1px] shadow-[0_1px_2px_rgba(16,17,20,0.04)]",
         ghost: "text-text-secondary hover:text-text hover:bg-surface-2",
         destructive:
-          "bg-danger text-white shadow-sm hover:opacity-90",
+          "bg-danger text-white shadow-sm hover:bg-danger hover:shadow-[0_8px_24px_-6px_rgba(229,72,77,0.5)] hover:-translate-y-[1px]",
         outline:
           "border border-border-strong bg-transparent text-text hover:bg-surface-2",
         soft: "bg-accent-soft text-accent-soft-text hover:opacity-85",

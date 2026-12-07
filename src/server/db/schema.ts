@@ -170,6 +170,7 @@ export const userSettings = pgTable("user_settings", {
     .primaryKey()
     .references(() => users.id, { onDelete: "cascade" }),
   theme: text("theme").notNull().default("dark"),
+  language: text("language").notNull().default("ru"),
   notifyTaskAssigned: boolean("notify_task_assigned").notNull().default(true),
   notifyTaskComments: boolean("notify_task_comments").notNull().default(true),
   notifyDeadlines: boolean("notify_deadlines").notNull().default(true),
