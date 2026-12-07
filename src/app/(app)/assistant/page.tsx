@@ -23,6 +23,7 @@ import { useLang, tr } from "@/lib/i18n";
 import { api } from "@/lib/api";
 import { cn } from "@/lib/utils";
 import { MessageBubble, type ChatMessage } from "@/components/assistant/message-bubble";
+import { ArenaFrame } from "@/components/assistant/arena-frame";
 
 interface ChatRow {
   id: string;
@@ -68,6 +69,16 @@ export default function AssistantPage() {
 
   const chats = chatsApi.data?.rows ?? [];
   const configured = modelsApi.data?.configured ?? true;
+
+  const [view, setView] = React.useState<"embed" | "chat">("embed");
+  React.useEffect(() => {
+    const saved = window.localStorage.getItem("ritm_arena_view");
+    if (saved === "chat" || saved === "embed") setView(saved);
+  }, []);
+  const switchView = (v: "embed" | "chat") => {
+    setView(v);
+    window.localStorage.setItem("ritm_arena_view", v);
+  };
 
   React.useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -280,8 +291,36 @@ export default function AssistantPage() {
 
   return (
     <>
-      <PageHeader title={t("ai.title")} description={t("ai.subtitle")} />
+      <PageHeader
+        title={t("ai.title")}
+        description={t("ai.subtitle")}
+        actions={
+          <div className="flex rounded-[10px] bg-surface-2 p-0.5">
+            <button
+              onClick={() => switchView("embed")}
+              className={cn(
+                "rounded-[8px] px-3 py-1.5 text-[0.75rem] font-medium transition-colors",
+                view === "embed" ? "gradient-brand text-white shadow-sm" : "text-text-secondary"
+              )}
+            >
+              {t("ai.viewEmbed")}
+            </button>
+            <button
+              onClick={() => switchView("chat")}
+              className={cn(
+                "rounded-[8px] px-3 py-1.5 text-[0.75rem] font-medium transition-colors",
+                view === "chat" ? "bg-surface text-text shadow-sm" : "text-text-secondary"
+              )}
+            >
+              {t("ai.viewChat")}
+            </button>
+          </div>
+        }
+      />
 
+      {view === "embed" ? (
+        <ArenaFrame />
+      ) : (
       <div className="grid gap-4 lg:grid-cols-[260px_1fr]">
         {/* Chat list: desktop rail / mobile dialog */}
         <aside className="card hidden h-[calc(100vh-16rem)] min-h-[420px] p-3 lg:block">{chatList}</aside>
@@ -420,6 +459,7 @@ export default function AssistantPage() {
           </div>
         </section>
       </div>
+      )}
     </>
   );
 }
