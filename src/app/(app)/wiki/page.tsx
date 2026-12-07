@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { tr } from "@/lib/i18n";
 import Link from "next/link";
 import { useSearchParams, useRouter } from "next/navigation";
 import { motion } from "framer-motion";
@@ -46,7 +47,7 @@ export default function WikiPage() {
 
   async function createPage() {
     if (!form.title.trim()) {
-      toast.warning("Title required", "Please enter a page title.");
+      toast.warning(tr("a.c7a075353c"), tr("a.b7cb4e9e75"));
       return;
     }
     setSaving(true);
@@ -56,11 +57,11 @@ export default function WikiPage() {
         content: form.content,
         categoryId: form.categoryId === "none" ? null : form.categoryId,
       });
-      toast.success("Page created");
+      toast.success(tr("a.bcb5e7ad75"));
       setCreateOpen(false);
       router.push(`/wiki/${res.page.id}`);
     } catch (err) {
-      toast.error("Could not create the page", err instanceof Error ? err.message : undefined);
+      toast.error(tr("a.a9bf3f4636"), err instanceof Error ? err.message : undefined);
     } finally {
       setSaving(false);
     }
@@ -79,7 +80,7 @@ export default function WikiPage() {
     <>
       <PageHeader
         title="Wiki"
-        description="Internal knowledge base — documentation, guides and processes."
+        description={tr("a.beb46c388d")}
         actions={
           <Button onClick={() => setCreateOpen(true)}>
             <Plus /> New page
@@ -88,14 +89,14 @@ export default function WikiPage() {
       />
 
       <div className="mb-5 w-full max-w-xs">
-        <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search the wiki…" icon={<Search />} />
+        <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={tr("a.79f9216724")} icon={<Search />} />
       </div>
 
       <Tabs value={tab} onValueChange={setTab}>
         <TabsList className="mb-5">
-          <TabsTrigger value="all"><BookOpen className="size-3.5" /> All pages</TabsTrigger>
-          <TabsTrigger value="favorites"><Star className="size-3.5" /> Favorites</TabsTrigger>
-          <TabsTrigger value="categories"><FileText className="size-3.5" /> Categories</TabsTrigger>
+          <TabsTrigger value="all"><BookOpen className="size-3.5" />{tr("a.ffe61bebc3")}</TabsTrigger>
+          <TabsTrigger value="favorites"><Star className="size-3.5" />{tr("a.d789869473")}</TabsTrigger>
+          <TabsTrigger value="categories"><FileText className="size-3.5" />{tr("a.af1b98adf7")}</TabsTrigger>
         </TabsList>
 
         <TabsContent value="all">
@@ -106,9 +107,9 @@ export default function WikiPage() {
           ) : pages.length === 0 ? (
             <EmptyState
               icon={BookOpen}
-              title={query ? "Nothing found" : "The wiki is empty"}
-              description={query ? "Try a different search query." : "Create the first page to start building your knowledge base."}
-              action={!query ? <Button onClick={() => setCreateOpen(true)}><Plus /> Create page</Button> : undefined}
+              title={query ? tr("a.9076cbba1d") : tr("a.a4bbcc71b3")}
+              description={query ? tr("a.7edbb3459b") : tr("a.016e05da16")}
+              action={!query ? <Button onClick={() => setCreateOpen(true)}><Plus />{tr("a.f026d99bab")}</Button> : undefined}
             />
           ) : (
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
@@ -129,7 +130,7 @@ export default function WikiPage() {
                     <button
                       onClick={() => void toggleFavorite(p)}
                       className="rounded-md p-1 transition-colors hover:bg-surface-2"
-                      title={p.isFavorite ? "Remove from favorites" : "Add to favorites"}
+                      title={p.isFavorite ? tr("a.7188286e36") : tr("a.910885435d")}
                     >
                       <Star className={cn("size-4", p.isFavorite ? "fill-warning text-warning" : "text-text-tertiary")} />
                     </button>
@@ -150,7 +151,7 @@ export default function WikiPage() {
 
         <TabsContent value="favorites">
           {favorites.length === 0 ? (
-            <EmptyState icon={Star} title="No favorites yet" description="Mark useful pages with the star icon to find them here quickly." />
+            <EmptyState icon={Star} title={tr("a.9fdd47653b")} description={tr("a.141a94b566")} />
           ) : (
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
               {favorites.map((p) => (
@@ -182,25 +183,25 @@ export default function WikiPage() {
               );
             })}
             {(categoriesApi.data?.categories ?? []).length === 0 && (
-              <EmptyState icon={FileText} title="No categories" description="Categories are created by administrators in the wiki settings." />
+              <EmptyState icon={FileText} title={tr("a.87bdf2b173")} description={tr("a.7556c6dbbe")} />
             )}
           </div>
         </TabsContent>
       </Tabs>
 
       <Dialog open={createOpen} onOpenChange={(v) => { setCreateOpen(v); if (!v) router.replace("/wiki"); }}>
-        <DialogContent title="Create wiki page" description="You can add content right after creating the page.">
+        <DialogContent title={tr("a.7992bddd22")} description={tr("a.6298dbb447")}>
           <DialogBody className="flex flex-col gap-4">
             <div className="flex flex-col gap-1.5">
-              <label className="text-[0.8125rem] font-medium">Title</label>
-              <Input value={form.title} onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))} placeholder="Page title" autoFocus />
+              <label className="text-[0.8125rem] font-medium">{tr("a.b78a322350")}</label>
+              <Input value={form.title} onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))} placeholder={tr("a.12cb401e3a")} autoFocus />
             </div>
             <div className="flex flex-col gap-1.5">
-              <label className="text-[0.8125rem] font-medium">Category</label>
+              <label className="text-[0.8125rem] font-medium">{tr("a.3adbdb3ac0")}</label>
               <Select value={form.categoryId} onValueChange={(v) => setForm((f) => ({ ...f, categoryId: v }))}>
                 <SelectTrigger><SelectValue /></SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="none">No category</SelectItem>
+                  <SelectItem value="none">{tr("a.d79de24a93")}</SelectItem>
                   {(categoriesApi.data?.categories ?? []).map((c) => (
                     <SelectItem key={c.id} value={c.id}>{c.name}</SelectItem>
                   ))}
@@ -208,7 +209,7 @@ export default function WikiPage() {
               </Select>
             </div>
             <div className="flex flex-col gap-1.5">
-              <label className="text-[0.8125rem] font-medium">Initial content</label>
+              <label className="text-[0.8125rem] font-medium">{tr("a.fcf830e17b")}</label>
               <Textarea
                 rows={5}
                 value={form.content}
@@ -218,8 +219,8 @@ export default function WikiPage() {
             </div>
           </DialogBody>
           <DialogFooter>
-            <Button variant="secondary" onClick={() => setCreateOpen(false)} disabled={saving}>Cancel</Button>
-            <Button onClick={() => void createPage()} loading={saving}>Create page</Button>
+            <Button variant="secondary" onClick={() => setCreateOpen(false)} disabled={saving}>{tr("a.ea4788705e")}</Button>
+            <Button onClick={() => void createPage()} loading={saving}>{tr("a.f026d99bab")}</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>

@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { tr } from "@/lib/i18n";
 import { useSearchParams, useRouter } from "next/navigation";
 import {
   Check,
@@ -87,7 +88,7 @@ export default function TeamPage() {
 
   async function createInvite() {
     if (!inviteForm.login.trim()) {
-      toast.warning("Login required");
+      toast.warning(tr("a.b494ce6092"));
       return;
     }
     setInviteSaving(true);
@@ -99,10 +100,10 @@ export default function TeamPage() {
         expiresInDays: inviteForm.expiresInDays,
       });
       setInviteLink(res.link);
-      toast.success("Invitation created", "Share the invite link with your teammate.");
+      toast.success(tr("a.057ba3bfd3"), tr("a.f6b6b50d44"));
       void invitesApi.refetch();
     } catch (err) {
-      toast.error("Could not create the invitation", err instanceof Error ? err.message : undefined);
+      toast.error(tr("a.39c5532d2e"), err instanceof Error ? err.message : undefined);
     } finally {
       setInviteSaving(false);
     }
@@ -111,10 +112,10 @@ export default function TeamPage() {
   async function changeRole(user: TeamUser, role: Role) {
     try {
       await api.patch(`/api/team/${user.id}`, { role });
-      toast.success("Role updated");
+      toast.success(tr("a.93589b95d2"));
       void teamApi.refetch();
     } catch (err) {
-      toast.error("Could not update the role", err instanceof Error ? err.message : undefined);
+      toast.error(tr("a.f50ee5d9a3"), err instanceof Error ? err.message : undefined);
     }
   }
 
@@ -122,10 +123,10 @@ export default function TeamPage() {
     const next: UserStatus = user.status === "blocked" ? "active" : "blocked";
     try {
       await api.patch(`/api/team/${user.id}`, { status: next });
-      toast.success(next === "blocked" ? "User blocked" : "User unblocked");
+      toast.success(next === "blocked" ? tr("a.0a69b6ed4d") : tr("a.1d710cddfe"));
       void teamApi.refetch();
     } catch (err) {
-      toast.error("Could not update the status", err instanceof Error ? err.message : undefined);
+      toast.error(tr("a.e2a45d1943"), err instanceof Error ? err.message : undefined);
     }
   }
 
@@ -139,11 +140,11 @@ export default function TeamPage() {
     setPermSaving(true);
     try {
       await api.patch(`/api/team/${permUser.id}`, { access: permDraft });
-      toast.success("Permissions updated");
+      toast.success(tr("a.824e073632"));
       setPermUser(null);
       void teamApi.refetch();
     } catch (err) {
-      toast.error("Could not update permissions", err instanceof Error ? err.message : undefined);
+      toast.error(tr("a.0c84ac6a34"), err instanceof Error ? err.message : undefined);
     } finally {
       setPermSaving(false);
     }
@@ -154,11 +155,11 @@ export default function TeamPage() {
     setDeleteLoading(true);
     try {
       await api.delete(`/api/team/${deleting.id}`);
-      toast.success("User deleted");
+      toast.success(tr("a.adf6fd1d6a"));
       setDeleting(null);
       void teamApi.refetch();
     } catch (err) {
-      toast.error("Could not delete the user", err instanceof Error ? err.message : undefined);
+      toast.error(tr("a.f1e771903a"), err instanceof Error ? err.message : undefined);
     } finally {
       setDeleteLoading(false);
     }
@@ -168,37 +169,36 @@ export default function TeamPage() {
     if (!revokingInvite) return;
     try {
       await api.delete(`/api/team/invites/${revokingInvite.id}`);
-      toast.success("Invitation revoked");
+      toast.success(tr("a.768bd3e223"));
       setRevokingInvite(null);
       void invitesApi.refetch();
     } catch (err) {
-      toast.error("Could not revoke the invitation", err instanceof Error ? err.message : undefined);
+      toast.error(tr("a.8af484609f"), err instanceof Error ? err.message : undefined);
     }
   }
 
   function copyLink(link: string) {
-    void navigator.clipboard.writeText(link).then(() => toast.success("Invite link copied"));
+    void navigator.clipboard.writeText(link).then(() => toast.success(tr("a.aa89bd34dd")));
   }
 
   return (
     <>
       <PageHeader
         title="Team"
-        description="Manage employees, roles and module access permissions."
+        description={tr("a.e19284f1e3")}
         actions={
           canManage ? (
             <Button onClick={() => { setInviteLink(null); setInviteForm({ login: "", email: "", role: "employee", expiresInDays: 7 }); setInviteOpen(true); }}>
-              <UserPlus /> Invite teammate
-            </Button>
+              <UserPlus />{tr("a.c2031ef60f")}</Button>
           ) : undefined
         }
       />
 
       <Tabs defaultValue="members">
         <TabsList className="mb-5">
-          <TabsTrigger value="members"><Users className="size-3.5" /> Members</TabsTrigger>
+          <TabsTrigger value="members"><Users className="size-3.5" />{tr("a.ef53538ae4")}</TabsTrigger>
           {canManage && (
-            <TabsTrigger value="invites"><Link2 className="size-3.5" /> Invitations</TabsTrigger>
+            <TabsTrigger value="invites"><Link2 className="size-3.5" />{tr("a.1e04092a6e")}</TabsTrigger>
           )}
         </TabsList>
 
@@ -210,11 +210,11 @@ export default function TeamPage() {
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>User</TableHead>
-                    <TableHead>Role</TableHead>
-                    <TableHead>Status</TableHead>
-                    <TableHead>Last login</TableHead>
-                    <TableHead>Registered</TableHead>
+                    <TableHead>{tr("a.8f9bfe9d13")}</TableHead>
+                    <TableHead>{tr("a.bbbabdbe1b")}</TableHead>
+                    <TableHead>{tr("a.ec53a8c4f0")}</TableHead>
+                    <TableHead>{tr("a.a235efe845")}</TableHead>
+                    <TableHead>{tr("a.6205cf9436")}</TableHead>
                     {canManage && <TableHead className="w-12" />}
                   </TableRow>
                 </TableHeader>
@@ -235,9 +235,9 @@ export default function TeamPage() {
                           <Select value={u.role} onValueChange={(v) => void changeRole(u, v as Role)}>
                             <SelectTrigger className="h-8 w-36 text-xs"><SelectValue /></SelectTrigger>
                             <SelectContent>
-                              {me?.role === "super_admin" && <SelectItem value="super_admin">Super Admin</SelectItem>}
+                              {me?.role === "super_admin" && <SelectItem value="super_admin">{tr("a.dbf36ff3e3")}</SelectItem>}
                               <SelectItem value="admin">Admin</SelectItem>
-                              <SelectItem value="manager">Manager</SelectItem>
+                              <SelectItem value="manager">{tr("a.ae94be3cd5")}</SelectItem>
                               <SelectItem value="employee">Employee</SelectItem>
                             </SelectContent>
                           </Select>
@@ -270,8 +270,7 @@ export default function TeamPage() {
                                     <X className="size-3.5" /> {u.status === "blocked" ? "Unblock" : "Block"}
                                   </DropdownMenuItem>
                                   <DropdownMenuItem destructive onClick={() => setDeleting(u)}>
-                                    <Trash2 className="size-3.5" /> Delete user
-                                  </DropdownMenuItem>
+                                    <Trash2 className="size-3.5" />{tr("a.2c8df5d270")}</DropdownMenuItem>
                                 </>
                               )}
                             </DropdownMenuContent>
@@ -291,20 +290,20 @@ export default function TeamPage() {
             {(invitesApi.data?.invites ?? []).length === 0 ? (
               <EmptyState
                 icon={Link2}
-                title="No invitations"
-                description="Create an invitation to onboard a new teammate with a personal link."
-                action={<Button onClick={() => { setInviteLink(null); setInviteOpen(true); }}><UserPlus /> Create invitation</Button>}
+                title={tr("a.9a938fd9a3")}
+                description={tr("a.b392dce348")}
+                action={<Button onClick={() => { setInviteLink(null); setInviteOpen(true); }}><UserPlus />{tr("a.1ff6f672ec")}</Button>}
               />
             ) : (
               <div className="card overflow-hidden">
                 <Table>
                   <TableHeader>
                     <TableRow>
-                      <TableHead>Login</TableHead>
-                      <TableHead>Role</TableHead>
-                      <TableHead>Status</TableHead>
-                      <TableHead>Expires</TableHead>
-                      <TableHead>Created by</TableHead>
+                      <TableHead>{tr("a.99dea78007")}</TableHead>
+                      <TableHead>{tr("a.bbbabdbe1b")}</TableHead>
+                      <TableHead>{tr("a.ec53a8c4f0")}</TableHead>
+                      <TableHead>{tr("a.cfc36842a0")}</TableHead>
+                      <TableHead>{tr("a.c8e6a7ed14")}</TableHead>
                       <TableHead className="w-12" />
                     </TableRow>
                   </TableHeader>
@@ -330,7 +329,7 @@ export default function TeamPage() {
                               <button
                                 onClick={() => setRevokingInvite(inv)}
                                 className="rounded-md p-1 text-text-tertiary hover:bg-danger-soft hover:text-danger"
-                                title="Revoke invitation"
+                                title={tr("a.0b9d258c36")}
                               >
                                 <Trash2 className="size-4" />
                               </button>
@@ -349,55 +348,54 @@ export default function TeamPage() {
 
       {/* Invite dialog */}
       <Dialog open={inviteOpen} onOpenChange={(v) => { setInviteOpen(v); if (!v) router.replace("/team"); }}>
-        <DialogContent title="Invite teammate" description="Registration is closed — new members join by invitation only.">
+        <DialogContent title={tr("a.c2031ef60f")} description={tr("a.7de17481cf")}>
           <DialogBody className="flex flex-col gap-4">
             {inviteLink ? (
               <div className="flex flex-col gap-3">
                 <div className="rounded-[10px] border border-success/40 bg-success-soft p-4">
                   <p className="flex items-center gap-2 text-[0.8125rem] font-semibold text-success">
-                    <Check className="size-4" /> Invitation created
-                  </p>
+                    <Check className="size-4" />{tr("a.057ba3bfd3")}</p>
                   <p className="mt-1 text-[0.75rem] text-text-secondary">
                     Send this link to your teammate. It expires in {inviteForm.expiresInDays} day(s) and can be used once.
                   </p>
                 </div>
                 <div className="flex items-center gap-2">
                   <Input readOnly value={inviteLink} className="font-mono text-xs" />
-                  <Button variant="secondary" onClick={() => copyLink(inviteLink)}><Copy /> Copy</Button>
+                  <Button variant="secondary" onClick={() => copyLink(inviteLink)}><Copy />{tr("a.5fb63579fc")}</Button>
                 </div>
               </div>
             ) : (
               <>
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-[0.8125rem] font-medium">Login</label>
-                  <Input value={inviteForm.login} onChange={(e) => setInviteForm((f) => ({ ...f, login: e.target.value }))} placeholder="e.g. john.doe" autoFocus />
+                  <label className="text-[0.8125rem] font-medium">{tr("a.99dea78007")}</label>
+                  <Input value={inviteForm.login} onChange={(e) => setInviteForm((f) => ({ ...f, login: e.target.value }))} placeholder={tr("a.57f367c008")} autoFocus />
                 </div>
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-[0.8125rem] font-medium">Email (optional)</label>
+                  <label className="text-[0.8125rem] font-medium">{tr("a.ea59571937")}</label>
                   <Input type="email" value={inviteForm.email} onChange={(e) => setInviteForm((f) => ({ ...f, email: e.target.value }))} placeholder="john@company.com" />
                 </div>
                 <div className="grid grid-cols-2 gap-3">
                   <div className="flex flex-col gap-1.5">
-                    <label className="text-[0.8125rem] font-medium">Role</label>
+                    <label className="text-[0.8125rem] font-medium">{tr("a.bbbabdbe1b")}</label>
                     <Select value={inviteForm.role} onValueChange={(v) => setInviteForm((f) => ({ ...f, role: v as Role }))}>
                       <SelectTrigger><SelectValue /></SelectTrigger>
                       <SelectContent>
                         <SelectItem value="employee">Employee</SelectItem>
-                        <SelectItem value="manager">Manager</SelectItem>
+                        <SelectItem value="manager">{tr("a.ae94be3cd5")}</SelectItem>
                         <SelectItem value="admin">Admin</SelectItem>
                       </SelectContent>
                     </Select>
                   </div>
                   <div className="flex flex-col gap-1.5">
-                    <label className="text-[0.8125rem] font-medium">Valid for</label>
+                    <label className="text-[0.8125rem] font-medium">{tr("a.1a636417d9")}</label>
                     <Select value={String(inviteForm.expiresInDays)} onValueChange={(v) => setInviteForm((f) => ({ ...f, expiresInDays: Number(v) }))}>
                       <SelectTrigger><SelectValue /></SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="1">1 day</SelectItem>
-                        <SelectItem value="3">3 days</SelectItem>
-                        <SelectItem value="7">7 days</SelectItem>
-                        <SelectItem value="14">14 days</SelectItem>
-                        <SelectItem value="30">30 days</SelectItem>
+                        <SelectItem value="1">{tr("a.e3b481d529")}</SelectItem>
+                        <SelectItem value="3">{tr("a.45fe0d3293")}</SelectItem>
+                        <SelectItem value="7">{tr("a.cb8f14fd3a")}</SelectItem>
+                        <SelectItem value="14">{tr("a.0e92d2ae86")}</SelectItem>
+                        <SelectItem value="30">{tr("a.947d8520f0")}</SelectItem>
                       </SelectContent>
                     </Select>
                   </div>
@@ -407,11 +405,11 @@ export default function TeamPage() {
           </DialogBody>
           <DialogFooter>
             {inviteLink ? (
-              <Button onClick={() => setInviteOpen(false)}>Done</Button>
+              <Button onClick={() => setInviteOpen(false)}>{tr("a.f92965e2c8")}</Button>
             ) : (
               <>
-                <Button variant="secondary" onClick={() => setInviteOpen(false)} disabled={inviteSaving}>Cancel</Button>
-                <Button onClick={() => void createInvite()} loading={inviteSaving}><Link2 /> Create invite link</Button>
+                <Button variant="secondary" onClick={() => setInviteOpen(false)} disabled={inviteSaving}>{tr("a.ea4788705e")}</Button>
+                <Button onClick={() => void createInvite()} loading={inviteSaving}><Link2 />{tr("a.8b632c0ae0")}</Button>
               </>
             )}
           </DialogFooter>
@@ -426,9 +424,9 @@ export default function TeamPage() {
         >
           <DialogBody className="flex flex-col gap-2">
             <div className="grid grid-cols-[1fr_70px_70px] items-center gap-2 px-1 pb-2 text-[0.6875rem] font-medium uppercase tracking-wider text-text-tertiary">
-              <span>Module</span>
-              <span className="text-center">View</span>
-              <span className="text-center">Manage</span>
+              <span>{tr("a.e55f75a293")}</span>
+              <span className="text-center">{tr("a.4351cfebe4")}</span>
+              <span className="text-center">{tr("a.34e34c43ec")}</span>
             </div>
             {MODULES.map((m) => (
               <div key={m} className="grid grid-cols-[1fr_70px_70px] items-center gap-2 rounded-[9px] border border-border px-3 py-2.5">
@@ -454,8 +452,8 @@ export default function TeamPage() {
             ))}
           </DialogBody>
           <DialogFooter>
-            <Button variant="secondary" onClick={() => setPermUser(null)} disabled={permSaving}>Cancel</Button>
-            <Button onClick={() => void savePermissions()} loading={permSaving}>Save permissions</Button>
+            <Button variant="secondary" onClick={() => setPermUser(null)} disabled={permSaving}>{tr("a.ea4788705e")}</Button>
+            <Button onClick={() => void savePermissions()} loading={permSaving}>{tr("a.8f61851201")}</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
@@ -464,8 +462,8 @@ export default function TeamPage() {
         open={!!deleting}
         onOpenChange={(v) => !v && setDeleting(null)}
         title={`Delete user "${deleting?.login}"?`}
-        description="The account, sessions and personal settings will be removed. Their activity log entries are kept for the audit trail."
-        confirmLabel="Delete user"
+        description={tr("a.0a453d8598")}
+        confirmLabel={tr("a.2c8df5d270")}
         destructive
         loading={deleteLoading}
         onConfirm={deleteUser}
@@ -474,9 +472,9 @@ export default function TeamPage() {
       <ConfirmDialog
         open={!!revokingInvite}
         onOpenChange={(v) => !v && setRevokingInvite(null)}
-        title="Revoke this invitation?"
+        title={tr("a.515e7e7a1f")}
         description={`The invite link for "${revokingInvite?.login}" will stop working immediately.`}
-        confirmLabel="Revoke invite"
+        confirmLabel={tr("a.7930cb35c4")}
         destructive
         onConfirm={revokeInvite}
       />

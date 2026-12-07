@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { tr } from "@/lib/i18n";
 import {
   DndContext,
   DragOverlay,
@@ -228,7 +229,7 @@ function Column({
           <button
             className="flex-1 truncate text-left text-[0.8125rem] font-semibold text-text"
             onDoubleClick={() => canManage && setRenaming(true)}
-            title={canManage ? "Double-click to rename" : undefined}
+            title={canManage ? tr("a.7fea68aa48") : undefined}
           >
             {column.name}
           </button>
@@ -245,8 +246,8 @@ function Column({
               </button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
-              <DropdownMenuItem onClick={() => { setRenameValue(column.name); setRenaming(true); }}>Rename column</DropdownMenuItem>
-              <DropdownMenuItem destructive onClick={onDeleteColumn}><Trash2 className="size-3.5" /> Delete column</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => { setRenameValue(column.name); setRenaming(true); }}>{tr("a.5819cfc676")}</DropdownMenuItem>
+              <DropdownMenuItem destructive onClick={onDeleteColumn}><Trash2 className="size-3.5" />{tr("a.f722b0bbb0")}</DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
         )}
@@ -277,7 +278,7 @@ function Column({
               ref={inputRef}
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              placeholder="Task title"
+              placeholder={tr("a.277dc00fe9")}
               onKeyDown={(e) => {
                 if (e.key === "Enter" && title.trim()) {
                   onAddCard(title.trim());
@@ -299,12 +300,8 @@ function Column({
                     setTitle("");
                   }
                 }}
-              >
-                Add
-              </Button>
-              <Button size="sm" variant="ghost" onClick={() => { setAdding(false); setTitle(""); }}>
-                Cancel
-              </Button>
+              >{tr("a.ec211f7c20")}</Button>
+              <Button size="sm" variant="ghost" onClick={() => { setAdding(false); setTitle(""); }}>{tr("a.ea4788705e")}</Button>
             </div>
           </div>
         ) : (
@@ -460,7 +457,7 @@ export function KanbanBoard({
                   autoFocus
                   value={newColumnName}
                   onChange={(e) => setNewColumnName(e.target.value)}
-                  placeholder="Column name"
+                  placeholder={tr("a.710b83fcac")}
                   onKeyDown={(e) => {
                     if (e.key === "Enter" && newColumnName.trim()) {
                       void onAddColumn(newColumnName.trim());
@@ -482,7 +479,7 @@ export function KanbanBoard({
                   >
                     Add column
                   </Button>
-                  <Button size="sm" variant="ghost" onClick={() => setAddingColumn(false)}>Cancel</Button>
+                  <Button size="sm" variant="ghost" onClick={() => setAddingColumn(false)}>{tr("a.ea4788705e")}</Button>
                 </div>
               </div>
             ) : (

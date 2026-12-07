@@ -30,7 +30,7 @@ import { cn, formatRelative, initials } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useTheme } from "@/components/theme-provider";
-import { useLang } from "@/lib/i18n";
+import { useLang, tr } from "@/lib/i18n";
 import { useToast } from "@/components/ui/toast";
 import { api } from "@/lib/api";
 import type { MeDto, NotificationDto } from "@/lib/types";
@@ -316,7 +316,7 @@ export function Header({ me, onOpenMobileMenu }: HeaderProps) {
                               void markRead(n.id);
                             }}
                             className="mt-1 rounded-md p-1 text-text-tertiary hover:bg-surface-3 hover:text-text"
-                            title="Mark as read"
+                            title={tr("a.58111686a3")}
                           >
                             <Check className="size-3.5" />
                           </span>

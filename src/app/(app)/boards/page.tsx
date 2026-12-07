@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { tr } from "@/lib/i18n";
 import Link from "next/link";
 import { useSearchParams, useRouter } from "next/navigation";
 import { motion } from "framer-motion";
@@ -47,9 +48,9 @@ function BoardCard({ board, onEdit, onArchive, onDelete }: {
             </button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
-            <DropdownMenuItem onClick={onEdit}><Pencil className="size-3.5" /> Edit</DropdownMenuItem>
-            <DropdownMenuItem onClick={onArchive}><Archive className="size-3.5" /> Archive</DropdownMenuItem>
-            <DropdownMenuItem destructive onClick={onDelete}><Trash2 className="size-3.5" /> Delete</DropdownMenuItem>
+            <DropdownMenuItem onClick={onEdit}><Pencil className="size-3.5" />{tr("a.7dce122004")}</DropdownMenuItem>
+            <DropdownMenuItem onClick={onArchive}><Archive className="size-3.5" />{tr("a.e727b00944")}</DropdownMenuItem>
+            <DropdownMenuItem destructive onClick={onDelete}><Trash2 className="size-3.5" />{tr("a.f2a6c498fb")}</DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
@@ -112,7 +113,7 @@ export default function BoardsPage() {
 
   async function saveBoard() {
     if (!form.name.trim()) {
-      toast.warning("Name required", "Please enter a board name.");
+      toast.warning(tr("a.483caa9528"), tr("a.4cbea65acb"));
       return;
     }
     setSaving(true);
@@ -124,17 +125,17 @@ export default function BoardsPage() {
       };
       if (editing) {
         await api.patch(`/api/boards/${editing.id}`, payload);
-        toast.success("Board updated");
+        toast.success(tr("a.306f2e1985"));
       } else {
         const res = await api.post<{ board: BoardDto }>("/api/boards", { ...payload, template: "default" });
-        toast.success("Board created");
+        toast.success(tr("a.7200e74476"));
         router.push(`/boards/${res.board.id}`);
         return;
       }
       setDialogOpen(false);
       void boardsApi.refetch();
     } catch (err) {
-      toast.error("Could not save the board", err instanceof Error ? err.message : undefined);
+      toast.error(tr("a.8419536986"), err instanceof Error ? err.message : undefined);
     } finally {
       setSaving(false);
     }
@@ -143,10 +144,10 @@ export default function BoardsPage() {
   async function archiveBoard(b: BoardDto) {
     try {
       await api.patch(`/api/boards/${b.id}`, { archived: !b.archivedAt });
-      toast.success(b.archivedAt ? "Board restored" : "Board archived");
+      toast.success(b.archivedAt ? tr("a.3f06b77551") : tr("a.d419f51c16"));
       void boardsApi.refetch();
     } catch (err) {
-      toast.error("Could not archive the board", err instanceof Error ? err.message : undefined);
+      toast.error(tr("a.6296dcb3d3"), err instanceof Error ? err.message : undefined);
     }
   }
 
@@ -155,11 +156,11 @@ export default function BoardsPage() {
     setDeleteLoading(true);
     try {
       await api.delete(`/api/boards/${deleting.id}`);
-      toast.success("Board deleted");
+      toast.success(tr("a.b58391558c"));
       setDeleting(null);
       void boardsApi.refetch();
     } catch (err) {
-      toast.error("Could not delete the board", err instanceof Error ? err.message : undefined);
+      toast.error(tr("a.a17f5081cd"), err instanceof Error ? err.message : undefined);
     } finally {
       setDeleteLoading(false);
     }
@@ -167,7 +168,7 @@ export default function BoardsPage() {
 
   async function createTask() {
     if (taskForm.boardId === "none" || !taskForm.title.trim()) {
-      toast.warning("Missing fields", "Select a board and enter a task title.");
+      toast.warning(tr("a.13df578351"), tr("a.324c739c14"));
       return;
     }
     setTaskSaving(true);
@@ -177,11 +178,11 @@ export default function BoardsPage() {
         priority: taskForm.priority,
         dueDate: taskForm.dueDate ? new Date(taskForm.dueDate).toISOString() : null,
       });
-      toast.success("Task created");
+      toast.success(tr("a.57cae56e47"));
       setTaskDialogOpen(false);
       router.push(`/boards/${taskForm.boardId}?card=${res.card.id}`);
     } catch (err) {
-      toast.error("Could not create the task", err instanceof Error ? err.message : undefined);
+      toast.error(tr("a.b043075876"), err instanceof Error ? err.message : undefined);
     } finally {
       setTaskSaving(false);
     }
@@ -191,19 +192,18 @@ export default function BoardsPage() {
     <>
       <PageHeader
         title="Boards"
-        description="Kanban boards for day-to-day execution."
+        description={tr("a.de0d5b662a")}
         actions={
           <>
-            <Button variant="secondary" onClick={() => setTaskDialogOpen(true)}><Zap /> New task</Button>
+            <Button variant="secondary" onClick={() => setTaskDialogOpen(true)}><Zap />{tr("a.fbd6d26c25")}</Button>
             <Button onClick={() => { setEditing(null); setForm({ name: "", description: "", projectId: "none" }); setDialogOpen(true); }}>
-              <Plus /> New board
-            </Button>
+              <Plus />{tr("a.c7d7403714")}</Button>
           </>
         }
       />
 
       <div className="mb-5 w-full max-w-xs">
-        <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search boards…" icon={<Search />} />
+        <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={tr("a.f6f5bcedef")} icon={<Search />} />
       </div>
 
       {boardsApi.loading && !boardsApi.data ? (
@@ -213,13 +213,12 @@ export default function BoardsPage() {
       ) : boards.length === 0 ? (
         <EmptyState
           icon={LayoutGrid}
-          title={query ? "No boards match your search" : "No boards yet"}
-          description={query ? "Try a different search term." : "Create a kanban board to organize tasks with drag & drop."}
+          title={query ? tr("a.aa87d15006") : tr("a.28161eb072")}
+          description={query ? tr("a.7f51a220d2") : tr("a.7f0ea5a471")}
           action={
             !query ? (
               <Button onClick={() => { setEditing(null); setForm({ name: "", description: "", projectId: "none" }); setDialogOpen(true); }}>
-                <Plus /> Create board
-              </Button>
+                <Plus />{tr("a.a2fa01f93a")}</Button>
             ) : undefined
           }
         />
@@ -233,22 +232,22 @@ export default function BoardsPage() {
 
       {/* Board dialog */}
       <Dialog open={dialogOpen} onOpenChange={(v) => { setDialogOpen(v); if (!v) router.replace("/boards"); }}>
-        <DialogContent title={editing ? "Edit board" : "Create board"} description={editing ? undefined : "A new kanban board with default columns."}>
+        <DialogContent title={editing ? tr("a.3c556017a0") : tr("a.a2fa01f93a")} description={editing ? undefined : tr("a.2ea697da7d")}>
           <DialogBody className="flex flex-col gap-4">
             <div className="flex flex-col gap-1.5">
-              <label className="text-[0.8125rem] font-medium">Name</label>
-              <Input value={form.name} onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))} placeholder="Board name" autoFocus />
+              <label className="text-[0.8125rem] font-medium">{tr("a.49ee308734")}</label>
+              <Input value={form.name} onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))} placeholder={tr("a.5587e2760a")} autoFocus />
             </div>
             <div className="flex flex-col gap-1.5">
-              <label className="text-[0.8125rem] font-medium">Description</label>
+              <label className="text-[0.8125rem] font-medium">{tr("a.b5a7adde1a")}</label>
               <Textarea rows={2} value={form.description} onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))} placeholder="Optional" />
             </div>
             <div className="flex flex-col gap-1.5">
-              <label className="text-[0.8125rem] font-medium">Linked project</label>
+              <label className="text-[0.8125rem] font-medium">{tr("a.a31d8685ff")}</label>
               <Select value={form.projectId} onValueChange={(v) => setForm((f) => ({ ...f, projectId: v }))}>
                 <SelectTrigger><SelectValue /></SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="none">No project</SelectItem>
+                  <SelectItem value="none">{tr("a.3556834c3f")}</SelectItem>
                   {(projectsApi.data?.projects ?? []).map((p) => (
                     <SelectItem key={p.id} value={p.id}>{p.name}</SelectItem>
                   ))}
@@ -257,22 +256,22 @@ export default function BoardsPage() {
             </div>
           </DialogBody>
           <DialogFooter>
-            <Button variant="secondary" onClick={() => setDialogOpen(false)} disabled={saving}>Cancel</Button>
-            <Button onClick={() => void saveBoard()} loading={saving}>{editing ? "Save changes" : "Create board"}</Button>
+            <Button variant="secondary" onClick={() => setDialogOpen(false)} disabled={saving}>{tr("a.ea4788705e")}</Button>
+            <Button onClick={() => void saveBoard()} loading={saving}>{editing ? tr("a.daa6b483e9") : tr("a.a2fa01f93a")}</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
 
       {/* Quick task dialog */}
       <Dialog open={taskDialogOpen} onOpenChange={(v) => { setTaskDialogOpen(v); if (!v) router.replace("/boards"); }}>
-        <DialogContent title="Create task" description="The task is added to the selected board.">
+        <DialogContent title={tr("a.9c0f21d136")} description={tr("a.105f8a8d4f")}>
           <DialogBody className="flex flex-col gap-4">
             <div className="flex flex-col gap-1.5">
-              <label className="text-[0.8125rem] font-medium">Board</label>
+              <label className="text-[0.8125rem] font-medium">{tr("a.6036d0a8b8")}</label>
               <Select value={taskForm.boardId} onValueChange={(v) => setTaskForm((f) => ({ ...f, boardId: v }))}>
-                <SelectTrigger><SelectValue placeholder="Select a board" /></SelectTrigger>
+                <SelectTrigger><SelectValue placeholder={tr("a.ebf118745e")} /></SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="none">Select a board</SelectItem>
+                  <SelectItem value="none">{tr("a.ebf118745e")}</SelectItem>
                   {(boardsApi.data?.boards ?? []).map((b) => (
                     <SelectItem key={b.id} value={b.id}>{b.name}</SelectItem>
                   ))}
@@ -280,31 +279,31 @@ export default function BoardsPage() {
               </Select>
             </div>
             <div className="flex flex-col gap-1.5">
-              <label className="text-[0.8125rem] font-medium">Title</label>
-              <Input value={taskForm.title} onChange={(e) => setTaskForm((f) => ({ ...f, title: e.target.value }))} placeholder="What needs to be done?" autoFocus />
+              <label className="text-[0.8125rem] font-medium">{tr("a.b78a322350")}</label>
+              <Input value={taskForm.title} onChange={(e) => setTaskForm((f) => ({ ...f, title: e.target.value }))} placeholder={tr("a.c6807d3d68")} autoFocus />
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div className="flex flex-col gap-1.5">
-                <label className="text-[0.8125rem] font-medium">Priority</label>
+                <label className="text-[0.8125rem] font-medium">{tr("a.502996d979")}</label>
                 <Select value={taskForm.priority} onValueChange={(v) => setTaskForm((f) => ({ ...f, priority: v as Priority }))}>
                   <SelectTrigger><SelectValue /></SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="low">Low</SelectItem>
-                    <SelectItem value="medium">Medium</SelectItem>
-                    <SelectItem value="high">High</SelectItem>
+                    <SelectItem value="low">{tr("a.28d0edd045")}</SelectItem>
+                    <SelectItem value="medium">{tr("a.87f8a6ab85")}</SelectItem>
+                    <SelectItem value="high">{tr("a.655d20c1ca")}</SelectItem>
                     <SelectItem value="critical">Critical</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
               <div className="flex flex-col gap-1.5">
-                <label className="text-[0.8125rem] font-medium">Due date</label>
+                <label className="text-[0.8125rem] font-medium">{tr("a.2e79cbc13b")}</label>
                 <Input type="date" value={taskForm.dueDate} onChange={(e) => setTaskForm((f) => ({ ...f, dueDate: e.target.value }))} />
               </div>
             </div>
           </DialogBody>
           <DialogFooter>
-            <Button variant="secondary" onClick={() => setTaskDialogOpen(false)} disabled={taskSaving}>Cancel</Button>
-            <Button onClick={() => void createTask()} loading={taskSaving}>Create task</Button>
+            <Button variant="secondary" onClick={() => setTaskDialogOpen(false)} disabled={taskSaving}>{tr("a.ea4788705e")}</Button>
+            <Button onClick={() => void createTask()} loading={taskSaving}>{tr("a.9c0f21d136")}</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
@@ -313,8 +312,8 @@ export default function BoardsPage() {
         open={!!deleting}
         onOpenChange={(v) => !v && setDeleting(null)}
         title={`Delete board "${deleting?.name}"?`}
-        description="All columns and tasks on this board will be permanently deleted. This action cannot be undone."
-        confirmLabel="Delete board"
+        description={tr("a.7afc63a5db")}
+        confirmLabel={tr("a.15476bd160")}
         destructive
         loading={deleteLoading}
         onConfirm={deleteBoard}

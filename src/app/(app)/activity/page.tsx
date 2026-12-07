@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { tr } from "@/lib/i18n";
 import { Activity, Filter, Search } from "lucide-react";
 import { PageHeader } from "@/components/layout/app-shell";
 import { Input } from "@/components/ui/input";
@@ -15,47 +16,47 @@ import { cn, formatDateTime, formatRelative, ROLE_LABELS } from "@/lib/utils";
 import type { ActivityDto, UserDto } from "@/lib/types";
 
 const ACTION_META: Record<string, { label: string; variant: "accent" | "info" | "success" | "warning" | "danger" | "neutral" }> = {
-  "auth.login": { label: "Signed in", variant: "success" },
-  "auth.logout": { label: "Signed out", variant: "neutral" },
-  "auth.password_changed": { label: "Changed password", variant: "warning" },
-  "auth.sessions_revoked": { label: "Revoked sessions", variant: "warning" },
-  "auth.session_revoked": { label: "Revoked a session", variant: "warning" },
-  "project.created": { label: "Created project", variant: "accent" },
-  "project.updated": { label: "Updated project", variant: "info" },
-  "project.deleted": { label: "Deleted project", variant: "danger" },
-  "project.member_added": { label: "Added project member", variant: "info" },
-  "project.member_removed": { label: "Removed project member", variant: "warning" },
-  "board.created": { label: "Created board", variant: "accent" },
-  "board.updated": { label: "Updated board", variant: "info" },
-  "board.archived": { label: "Archived board", variant: "neutral" },
-  "board.unarchived": { label: "Restored board", variant: "info" },
-  "board.deleted": { label: "Deleted board", variant: "danger" },
-  "column.created": { label: "Created column", variant: "info" },
-  "column.updated": { label: "Updated column", variant: "info" },
-  "column.deleted": { label: "Deleted column", variant: "danger" },
-  "card.created": { label: "Created task", variant: "accent" },
-  "card.updated": { label: "Updated task", variant: "info" },
-  "card.deleted": { label: "Deleted task", variant: "danger" },
-  "card.attachment_added": { label: "Attached a file", variant: "info" },
-  "wiki.created": { label: "Created wiki page", variant: "accent" },
-  "wiki.updated": { label: "Edited wiki page", variant: "info" },
-  "wiki.deleted": { label: "Deleted wiki page", variant: "danger" },
-  "monitor.created": { label: "Added monitored site", variant: "accent" },
-  "monitor.updated": { label: "Updated monitor", variant: "info" },
-  "monitor.deleted": { label: "Deleted monitor", variant: "danger" },
-  "monitor.down": { label: "Site went down", variant: "danger" },
-  "monitor.up": { label: "Site recovered", variant: "success" },
-  "user.invited": { label: "Invited teammate", variant: "accent" },
-  "user.invite_revoked": { label: "Revoked invitation", variant: "warning" },
-  "user.invite_accepted": { label: "Joined the team", variant: "success" },
-  "user.role_changed": { label: "Changed role", variant: "warning" },
-  "user.blocked": { label: "Blocked user", variant: "danger" },
-  "user.unblocked": { label: "Unblocked user", variant: "success" },
-  "user.updated": { label: "Updated user", variant: "info" },
-  "user.deleted": { label: "Deleted user", variant: "danger" },
-  "profile.update": { label: "Updated profile", variant: "info" },
-  "profile.avatar_updated": { label: "Updated avatar", variant: "info" },
-  "settings.update": { label: "Changed settings", variant: "warning" },
+  "auth.login": { label: tr("a.8a84bf5a98"), variant: "success" },
+  "auth.logout": { label: tr("a.e8e1a9b929"), variant: "neutral" },
+  "auth.password_changed": { label: tr("a.a0a9abbdc8"), variant: "warning" },
+  "auth.sessions_revoked": { label: tr("a.0d324c2098"), variant: "warning" },
+  "auth.session_revoked": { label: tr("a.f73db2d0c0"), variant: "warning" },
+  "project.created": { label: tr("a.8def48b42a"), variant: "accent" },
+  "project.updated": { label: tr("a.c0ce88ee96"), variant: "info" },
+  "project.deleted": { label: tr("a.a3c2932a81"), variant: "danger" },
+  "project.member_added": { label: tr("a.527707c013"), variant: "info" },
+  "project.member_removed": { label: tr("a.697c96459c"), variant: "warning" },
+  "board.created": { label: tr("a.9959aa8cae"), variant: "accent" },
+  "board.updated": { label: tr("a.a6be3b5eef"), variant: "info" },
+  "board.archived": { label: tr("a.da550b5b36"), variant: "neutral" },
+  "board.unarchived": { label: tr("a.1ffb2f0881"), variant: "info" },
+  "board.deleted": { label: tr("a.56d7a2fd14"), variant: "danger" },
+  "column.created": { label: tr("a.4e789e5e4c"), variant: "info" },
+  "column.updated": { label: tr("a.3bd39a6dcc"), variant: "info" },
+  "column.deleted": { label: tr("a.4368bda318"), variant: "danger" },
+  "card.created": { label: tr("a.9b3aa1692c"), variant: "accent" },
+  "card.updated": { label: tr("a.3d02de5847"), variant: "info" },
+  "card.deleted": { label: tr("a.0123d2d944"), variant: "danger" },
+  "card.attachment_added": { label: tr("a.ffe10ba9a4"), variant: "info" },
+  "wiki.created": { label: tr("a.b2542450c2"), variant: "accent" },
+  "wiki.updated": { label: tr("a.1915a0e377"), variant: "info" },
+  "wiki.deleted": { label: tr("a.d3666fae01"), variant: "danger" },
+  "monitor.created": { label: tr("a.44c4b309b3"), variant: "accent" },
+  "monitor.updated": { label: tr("a.be24ac13f9"), variant: "info" },
+  "monitor.deleted": { label: tr("a.ce939a1d10"), variant: "danger" },
+  "monitor.down": { label: tr("a.70fbdc72c3"), variant: "danger" },
+  "monitor.up": { label: tr("a.c6c53395f4"), variant: "success" },
+  "user.invited": { label: tr("a.ca4a5fbd49"), variant: "accent" },
+  "user.invite_revoked": { label: tr("a.5516554916"), variant: "warning" },
+  "user.invite_accepted": { label: tr("a.071b330a32"), variant: "success" },
+  "user.role_changed": { label: tr("a.a26b642756"), variant: "warning" },
+  "user.blocked": { label: tr("a.e13851c02e"), variant: "danger" },
+  "user.unblocked": { label: tr("a.3b502819e3"), variant: "success" },
+  "user.updated": { label: tr("a.f64ff3c172"), variant: "info" },
+  "user.deleted": { label: tr("a.cd00688569"), variant: "danger" },
+  "profile.update": { label: tr("a.abd8bdaac0"), variant: "info" },
+  "profile.avatar_updated": { label: tr("a.0ba049d145"), variant: "info" },
+  "settings.update": { label: tr("a.a9b52388b6"), variant: "warning" },
 };
 
 function actionMeta(action: string) {
@@ -83,21 +84,21 @@ export default function ActivityPage() {
   return (
     <>
       <PageHeader
-        title="Activity log"
-        description="Audit trail of all significant actions across the platform. Entries are append-only."
+        title={tr("a.d1e66f011e")}
+        description={tr("a.e2abcbb9d5")}
       />
 
       <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center">
         <div className="w-full max-w-xs">
-          <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search activity…" icon={<Search />} />
+          <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={tr("a.7f18a32ac9")} icon={<Search />} />
         </div>
         <Select value={userFilter} onValueChange={setUserFilter}>
           <SelectTrigger className="w-full sm:w-56">
             <Filter className="size-3.5" />
-            <SelectValue placeholder="All users" />
+            <SelectValue placeholder={tr("a.0d603cecbd")} />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="all">All users</SelectItem>
+            <SelectItem value="all">{tr("a.0d603cecbd")}</SelectItem>
             {(teamApi.data?.users ?? []).map((u) => (
               <SelectItem key={u.id} value={u.id}>{u.name}</SelectItem>
             ))}
@@ -108,7 +109,7 @@ export default function ActivityPage() {
       {loading && !data ? (
         <SkeletonTable rows={8} />
       ) : rows.length === 0 ? (
-        <EmptyState icon={Activity} title="No activity found" description="Actions will appear here as your team works." />
+        <EmptyState icon={Activity} title={tr("a.d0dd60c75f")} description={tr("a.c5b7514a9c")} />
       ) : (
         <>
           <div className="card overflow-hidden">

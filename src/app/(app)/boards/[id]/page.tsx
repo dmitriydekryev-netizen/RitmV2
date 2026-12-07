@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { tr } from "@/lib/i18n";
 import Link from "next/link";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { AlertTriangle, ArrowLeft, LayoutGrid, Pencil, Settings } from "lucide-react";
@@ -88,7 +89,7 @@ export default function BoardPage() {
       await api.delete(`/api/columns/${columnId}`);
       void boardApi.refetch();
     } catch (err) {
-      toast.error("Could not delete the column", err instanceof Error ? err.message : undefined);
+      toast.error(tr("a.354d66e074"), err instanceof Error ? err.message : undefined);
     }
   }
 
@@ -104,11 +105,11 @@ export default function BoardPage() {
         name: editForm.name.trim(),
         description: editForm.description.trim(),
       });
-      toast.success("Board updated");
+      toast.success(tr("a.306f2e1985"));
       setEditOpen(false);
       void boardApi.refetch();
     } catch (err) {
-      toast.error("Could not update the board", err instanceof Error ? err.message : undefined);
+      toast.error(tr("a.a83bff3931"), err instanceof Error ? err.message : undefined);
     }
   }
 
@@ -117,22 +118,22 @@ export default function BoardPage() {
     setDeleteLoading(true);
     try {
       await api.delete(`/api/boards/${board.id}`);
-      toast.success("Board deleted");
+      toast.success(tr("a.b58391558c"));
       router.replace("/boards");
     } catch (err) {
-      toast.error("Could not delete the board", err instanceof Error ? err.message : undefined);
+      toast.error(tr("a.a17f5081cd"), err instanceof Error ? err.message : undefined);
       setDeleteLoading(false);
     }
   }
 
-  if (boardApi.loading && !board) return <PageLoader label="Loading board…" />;
+  if (boardApi.loading && !board) return <PageLoader label={tr("a.e73d5761d8")} />;
   if (boardApi.error || !board) {
     return (
       <EmptyState
         icon={AlertTriangle}
-        title="Board not found"
-        description={boardApi.error ?? "It may have been deleted."}
-        action={<Button asChild variant="secondary"><Link href="/boards"><ArrowLeft /> Back to boards</Link></Button>}
+        title={tr("a.659f4ff312")}
+        description={boardApi.error ?? tr("a.316be115a8")}
+        action={<Button asChild variant="secondary"><Link href="/boards"><ArrowLeft />{tr("a.fd69768e28")}</Link></Button>}
       />
     );
   }
@@ -150,12 +151,12 @@ export default function BoardPage() {
             {board.name}
           </span>
         }
-        description={board.description || (board.projectName ? `Project: ${board.projectName}` : "Kanban board")}
+        description={board.description || (board.projectName ? `Project: ${board.projectName}` : tr("a.cd5c60292a"))}
         actions={
           canManage ? (
             <>
-              <Button variant="secondary" onClick={() => setEditOpen(true)}><Pencil /> Edit</Button>
-              <Button variant="destructive" onClick={() => setDeleteOpen(true)}><Settings className="hidden" /> Delete</Button>
+              <Button variant="secondary" onClick={() => setEditOpen(true)}><Pencil />{tr("a.7dce122004")}</Button>
+              <Button variant="destructive" onClick={() => setDeleteOpen(true)}><Settings className="hidden" />{tr("a.f2a6c498fb")}</Button>
             </>
           ) : undefined
         }
@@ -186,20 +187,20 @@ export default function BoardPage() {
       />
 
       <Dialog open={editOpen} onOpenChange={setEditOpen}>
-        <DialogContent title="Edit board">
+        <DialogContent title={tr("a.3c556017a0")}>
           <DialogBody className="flex flex-col gap-4">
             <div className="flex flex-col gap-1.5">
-              <label className="text-[0.8125rem] font-medium">Name</label>
+              <label className="text-[0.8125rem] font-medium">{tr("a.49ee308734")}</label>
               <Input value={editForm.name} onChange={(e) => setEditForm((f) => ({ ...f, name: e.target.value }))} autoFocus />
             </div>
             <div className="flex flex-col gap-1.5">
-              <label className="text-[0.8125rem] font-medium">Description</label>
+              <label className="text-[0.8125rem] font-medium">{tr("a.b5a7adde1a")}</label>
               <Textarea rows={3} value={editForm.description} onChange={(e) => setEditForm((f) => ({ ...f, description: e.target.value }))} />
             </div>
           </DialogBody>
           <DialogFooter>
-            <Button variant="secondary" onClick={() => setEditOpen(false)}>Cancel</Button>
-            <Button onClick={() => void saveBoard()}>Save changes</Button>
+            <Button variant="secondary" onClick={() => setEditOpen(false)}>{tr("a.ea4788705e")}</Button>
+            <Button onClick={() => void saveBoard()}>{tr("a.daa6b483e9")}</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
@@ -208,8 +209,8 @@ export default function BoardPage() {
         open={deleteOpen}
         onOpenChange={setDeleteOpen}
         title={`Delete board "${board.name}"?`}
-        description="All columns and tasks will be permanently deleted. This action cannot be undone."
-        confirmLabel="Delete board"
+        description={tr("a.ff3c2b106c")}
+        confirmLabel={tr("a.15476bd160")}
         destructive
         loading={deleteLoading}
         onConfirm={deleteBoard}

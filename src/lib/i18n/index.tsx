@@ -32,6 +32,23 @@ function translate(lang: Lang, key: string, vars?: Record<string, string | numbe
   return s;
 }
 
+// ---- Module-level translation (no hook needed; used by bulk-migrated files) ----
+let currentLang: Lang = "ru";
+
+export function setCurrentLang(l: Lang): void {
+  currentLang = l;
+}
+
+export function getLang(): Lang {
+  return currentLang;
+}
+
+/** Translate using the current language. Re-renders are driven by the language
+ *  provider remounting the app shell (key={lang}). */
+export function tr(key: string, vars?: Record<string, string | number>): string {
+  return translate(currentLang, key, vars);
+}
+
 export function LanguageProvider({
   children,
   initialLang,

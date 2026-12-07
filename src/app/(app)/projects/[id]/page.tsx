@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { tr } from "@/lib/i18n";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import {
@@ -78,11 +79,11 @@ export default function ProjectDetailPage() {
         priority: form.priority,
         dueDate: form.dueDate ? new Date(form.dueDate).toISOString() : null,
       });
-      toast.success("Project updated");
+      toast.success(tr("a.4060c01269"));
       setEditOpen(false);
       void refetch();
     } catch (err) {
-      toast.error("Could not save changes", err instanceof Error ? err.message : undefined);
+      toast.error(tr("a.a5a3c585fb"), err instanceof Error ? err.message : undefined);
     } finally {
       setSaving(false);
     }
@@ -93,10 +94,10 @@ export default function ProjectDetailPage() {
     setDeleteLoading(true);
     try {
       await api.delete(`/api/projects/${project.id}`);
-      toast.success("Project deleted");
+      toast.success(tr("a.7d8d5b1086"));
       router.replace("/projects");
     } catch (err) {
-      toast.error("Could not delete the project", err instanceof Error ? err.message : undefined);
+      toast.error(tr("a.49b01fffe6"), err instanceof Error ? err.message : undefined);
       setDeleteLoading(false);
     }
   }
@@ -105,11 +106,11 @@ export default function ProjectDetailPage() {
     if (!project) return;
     try {
       await api.post(`/api/projects/${project.id}/members`, { userId });
-      toast.success("Member added");
+      toast.success(tr("a.8ea97875fd"));
       setAddMemberOpen(false);
       void refetch();
     } catch (err) {
-      toast.error("Could not add the member", err instanceof Error ? err.message : undefined);
+      toast.error(tr("a.10dba00e8c"), err instanceof Error ? err.message : undefined);
     }
   }
 
@@ -117,21 +118,21 @@ export default function ProjectDetailPage() {
     if (!project) return;
     try {
       await api.delete(`/api/projects/${project.id}/members`, { userId });
-      toast.success("Member removed");
+      toast.success(tr("a.ceab49c178"));
       void refetch();
     } catch (err) {
-      toast.error("Could not remove the member", err instanceof Error ? err.message : undefined);
+      toast.error(tr("a.b8bce9a4e3"), err instanceof Error ? err.message : undefined);
     }
   }
 
-  if (loading && !project) return <PageLoader label="Loading project…" />;
+  if (loading && !project) return <PageLoader label={tr("a.43b5149480")} />;
   if (error || !project) {
     return (
       <EmptyState
         icon={AlertTriangle}
-        title="Project not found"
-        description={error ?? "It may have been deleted."}
-        action={<Button asChild variant="secondary"><Link href="/projects"><ArrowLeft /> Back to projects</Link></Button>}
+        title={tr("a.1badba1e37")}
+        description={error ?? tr("a.316be115a8")}
+        action={<Button asChild variant="secondary"><Link href="/projects"><ArrowLeft />{tr("a.20f4d28c34")}</Link></Button>}
       />
     );
   }
@@ -150,11 +151,11 @@ export default function ProjectDetailPage() {
 
       <PageHeader
         title={project.name}
-        description={project.description || "No description provided."}
+        description={project.description || tr("a.bc402ffaa9")}
         actions={
           <>
-            <Button variant="secondary" onClick={() => setEditOpen(true)}><Pencil /> Edit</Button>
-            <Button variant="destructive" onClick={() => setDeleteOpen(true)}><Trash2 /> Delete</Button>
+            <Button variant="secondary" onClick={() => setEditOpen(true)}><Pencil />{tr("a.7dce122004")}</Button>
+            <Button variant="destructive" onClick={() => setDeleteOpen(true)}><Trash2 />{tr("a.f2a6c498fb")}</Button>
           </>
         }
       />
@@ -171,7 +172,7 @@ export default function ProjectDetailPage() {
 
             <div className="mt-5">
               <div className="mb-2 flex items-center justify-between text-[0.8125rem]">
-                <span className="font-medium text-text">Overall progress</span>
+                <span className="font-medium text-text">{tr("a.bf70a1b621")}</span>
                 <span className="tabular-nums text-text-secondary">
                   {project.completedTaskCount ?? 0} / {project.taskCount ?? 0} tasks · {project.progress ?? 0}%
                 </span>
@@ -183,21 +184,21 @@ export default function ProjectDetailPage() {
 
             <div className="mt-5 grid grid-cols-2 gap-4 border-t border-border pt-4 sm:grid-cols-4">
               <div>
-                <p className="text-[0.6875rem] font-medium uppercase tracking-wider text-text-tertiary">Start date</p>
+                <p className="text-[0.6875rem] font-medium uppercase tracking-wider text-text-tertiary">{tr("a.4d34f1097f")}</p>
                 <p className="mt-1 text-[0.8125rem] text-text">{project.startDate ? formatDateTime(project.startDate) : "—"}</p>
               </div>
               <div>
-                <p className="text-[0.6875rem] font-medium uppercase tracking-wider text-text-tertiary">Due date</p>
+                <p className="text-[0.6875rem] font-medium uppercase tracking-wider text-text-tertiary">{tr("a.2e79cbc13b")}</p>
                 <p className={cn("mt-1 text-[0.8125rem]", project.dueDate ? "text-text" : "text-text-tertiary")}>
                   {project.dueDate ? formatDateTime(project.dueDate) : "—"}
                 </p>
               </div>
               <div>
-                <p className="text-[0.6875rem] font-medium uppercase tracking-wider text-text-tertiary">Owner</p>
+                <p className="text-[0.6875rem] font-medium uppercase tracking-wider text-text-tertiary">{tr("a.b6f4a2ec63")}</p>
                 <p className="mt-1 text-[0.8125rem] text-text">{project.owner?.name ?? "—"}</p>
               </div>
               <div>
-                <p className="text-[0.6875rem] font-medium uppercase tracking-wider text-text-tertiary">Created</p>
+                <p className="text-[0.6875rem] font-medium uppercase tracking-wider text-text-tertiary">{tr("a.0eceeb4586")}</p>
                 <p className="mt-1 text-[0.8125rem] text-text">{formatDateTime(project.createdAt)}</p>
               </div>
             </div>
@@ -206,13 +207,13 @@ export default function ProjectDetailPage() {
           {/* Boards */}
           <div className="card p-5">
             <div className="mb-3 flex items-center justify-between">
-              <p className="text-[0.8125rem] font-semibold text-text">Linked boards</p>
+              <p className="text-[0.8125rem] font-semibold text-text">{tr("a.6970f79d80")}</p>
               <Button asChild variant="ghost" size="sm">
-                <Link href={`/boards?new=1&project=${project.id}`}><Plus /> New board</Link>
+                <Link href={`/boards?new=1&project=${project.id}`}><Plus />{tr("a.c7d7403714")}</Link>
               </Button>
             </div>
             {project.boards.length === 0 ? (
-              <p className="py-4 text-center text-[0.8125rem] text-text-tertiary">No boards linked to this project yet.</p>
+              <p className="py-4 text-center text-[0.8125rem] text-text-tertiary">{tr("a.f4d82e0903")}</p>
             ) : (
               <div className="flex flex-col gap-2">
                 {project.boards.map((b) => (
@@ -223,7 +224,7 @@ export default function ProjectDetailPage() {
                   >
                     <LayoutGrid className="size-4 text-text-tertiary" />
                     <span className="flex-1 text-[0.8125rem] font-medium text-text">{b.name}</span>
-                    {b.archivedAt && <Badge variant="neutral">Archived</Badge>}
+                    {b.archivedAt && <Badge variant="neutral">{tr("a.7d69b3cb4c")}</Badge>}
                   </Link>
                 ))}
               </div>
@@ -232,9 +233,9 @@ export default function ProjectDetailPage() {
 
           {/* Activity */}
           <div className="card p-5">
-            <p className="mb-3 text-[0.8125rem] font-semibold text-text">Recent activity</p>
+            <p className="mb-3 text-[0.8125rem] font-semibold text-text">{tr("a.f7ceab16b0")}</p>
             {(activity.data?.rows ?? []).filter((a) => a.action.startsWith("project.")).length === 0 ? (
-              <p className="py-4 text-center text-[0.8125rem] text-text-tertiary">No project activity yet.</p>
+              <p className="py-4 text-center text-[0.8125rem] text-text-tertiary">{tr("a.98c41c1ddf")}</p>
             ) : (
               <div className="flex flex-col gap-2.5">
                 {(activity.data?.rows ?? [])
@@ -260,8 +261,8 @@ export default function ProjectDetailPage() {
         <div className="flex flex-col gap-4">
           <div className="card p-5">
             <div className="mb-3 flex items-center justify-between">
-              <p className="text-[0.8125rem] font-semibold text-text">Team members</p>
-              <Button variant="ghost" size="sm" onClick={() => setAddMemberOpen(true)}><UserPlus /> Add</Button>
+              <p className="text-[0.8125rem] font-semibold text-text">{tr("a.0b272d2ac5")}</p>
+              <Button variant="ghost" size="sm" onClick={() => setAddMemberOpen(true)}><UserPlus />{tr("a.ec211f7c20")}</Button>
             </div>
             <div className="flex flex-col gap-2">
               {(project.members ?? []).map((m) => (
@@ -288,57 +289,57 @@ export default function ProjectDetailPage() {
 
       {/* Edit dialog */}
       <Dialog open={editOpen} onOpenChange={setEditOpen}>
-        <DialogContent title="Edit project">
+        <DialogContent title={tr("a.95c421c82d")}>
           <DialogBody className="flex flex-col gap-4">
             <div className="flex flex-col gap-1.5">
-              <label className="text-[0.8125rem] font-medium">Name</label>
+              <label className="text-[0.8125rem] font-medium">{tr("a.49ee308734")}</label>
               <Input value={form.name} onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))} />
             </div>
             <div className="flex flex-col gap-1.5">
-              <label className="text-[0.8125rem] font-medium">Description</label>
+              <label className="text-[0.8125rem] font-medium">{tr("a.b5a7adde1a")}</label>
               <Textarea rows={3} value={form.description} onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))} />
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div className="flex flex-col gap-1.5">
-                <label className="text-[0.8125rem] font-medium">Status</label>
+                <label className="text-[0.8125rem] font-medium">{tr("a.ec53a8c4f0")}</label>
                 <Select value={form.status} onValueChange={(v) => setForm((f) => ({ ...f, status: v as ProjectStatus }))}>
                   <SelectTrigger><SelectValue /></SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="planning">Planning</SelectItem>
-                    <SelectItem value="active">Active</SelectItem>
-                    <SelectItem value="on_hold">On hold</SelectItem>
-                    <SelectItem value="completed">Completed</SelectItem>
+                    <SelectItem value="planning">{tr("a.21d28aa03f")}</SelectItem>
+                    <SelectItem value="active">{tr("a.4d3d769b81")}</SelectItem>
+                    <SelectItem value="on_hold">{tr("a.428c47a725")}</SelectItem>
+                    <SelectItem value="completed">{tr("a.07ca5050e6")}</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
               <div className="flex flex-col gap-1.5">
-                <label className="text-[0.8125rem] font-medium">Priority</label>
+                <label className="text-[0.8125rem] font-medium">{tr("a.502996d979")}</label>
                 <Select value={form.priority} onValueChange={(v) => setForm((f) => ({ ...f, priority: v as Priority }))}>
                   <SelectTrigger><SelectValue /></SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="low">Low</SelectItem>
-                    <SelectItem value="medium">Medium</SelectItem>
-                    <SelectItem value="high">High</SelectItem>
+                    <SelectItem value="low">{tr("a.28d0edd045")}</SelectItem>
+                    <SelectItem value="medium">{tr("a.87f8a6ab85")}</SelectItem>
+                    <SelectItem value="high">{tr("a.655d20c1ca")}</SelectItem>
                     <SelectItem value="critical">Critical</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
             </div>
             <div className="flex flex-col gap-1.5">
-              <label className="text-[0.8125rem] font-medium">Due date</label>
+              <label className="text-[0.8125rem] font-medium">{tr("a.2e79cbc13b")}</label>
               <Input type="date" value={form.dueDate} onChange={(e) => setForm((f) => ({ ...f, dueDate: e.target.value }))} />
             </div>
           </DialogBody>
           <DialogFooter>
-            <Button variant="secondary" onClick={() => setEditOpen(false)} disabled={saving}>Cancel</Button>
-            <Button onClick={() => void save()} loading={saving}>Save changes</Button>
+            <Button variant="secondary" onClick={() => setEditOpen(false)} disabled={saving}>{tr("a.ea4788705e")}</Button>
+            <Button onClick={() => void save()} loading={saving}>{tr("a.daa6b483e9")}</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
 
       {/* Add member dialog */}
       <Dialog open={addMemberOpen} onOpenChange={setAddMemberOpen}>
-        <DialogContent title="Add team member" description="Add an active team member to this project.">
+        <DialogContent title={tr("a.e0f4cf44d6")} description={tr("a.7b1173a09c")}>
           <DialogBody className="flex flex-col gap-2">
             {candidates.length === 0 ? (
               <p className="py-6 text-center text-[0.8125rem] text-text-tertiary">
@@ -368,8 +369,8 @@ export default function ProjectDetailPage() {
         open={deleteOpen}
         onOpenChange={setDeleteOpen}
         title={`Delete project "${project.name}"?`}
-        description="This action cannot be undone. Linked boards stay available but lose the project link."
-        confirmLabel="Delete project"
+        description={tr("a.1b90b3ab7c")}
+        confirmLabel={tr("a.3cc8b4c2d2")}
         destructive
         loading={deleteLoading}
         onConfirm={remove}

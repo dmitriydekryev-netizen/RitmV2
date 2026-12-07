@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { tr } from "@/lib/i18n";
 import {
   Camera,
   KeyRound,
@@ -63,10 +64,10 @@ export default function ProfilePage() {
         email: profile.email.trim(),
         telegramChatId: profile.telegramChatId.trim(),
       });
-      toast.success("Profile updated");
+      toast.success(tr("a.9d3aff6bea"));
       void meApi.refetch();
     } catch (err) {
-      toast.error("Could not update the profile", err instanceof Error ? err.message : undefined);
+      toast.error(tr("a.9f8b124029"), err instanceof Error ? err.message : undefined);
     } finally {
       setSavingProfile(false);
     }
@@ -74,7 +75,7 @@ export default function ProfilePage() {
 
   async function changePassword() {
     if (pw.next !== pw.confirm) {
-      toast.warning("Passwords do not match", "Repeat the new password correctly.");
+      toast.warning(tr("a.867cee98fd"), tr("a.b1a83d4389"));
       return;
     }
     setSavingPw(true);
@@ -83,7 +84,7 @@ export default function ProfilePage() {
         currentPassword: pw.current,
         newPassword: pw.next,
       });
-      toast.success("Password changed");
+      toast.success(tr("a.b57176b465"));
       setPw({ current: "", next: "", confirm: "" });
     } catch (err) {
       toast.error("Could not change the password", err instanceof Error ? err.message : undefined);
@@ -102,33 +103,33 @@ export default function ProfilePage() {
         body: form,
       });
       const payload = await res.json();
-      if (!payload.ok) throw new Error(payload.error ?? "Upload failed");
-      toast.success("Avatar updated");
+      if (!payload.ok) throw new Error(payload.error ?? tr("a.299cb00a7a"));
+      toast.success(tr("a.b85001fe45"));
       void meApi.refetch();
     } catch (err) {
-      toast.error("Could not upload the avatar", err instanceof Error ? err.message : undefined);
+      toast.error(tr("a.416c8f2916"), err instanceof Error ? err.message : undefined);
     }
   }
 
   async function revokeSession(sessionId: string) {
     try {
       await api.delete(`/api/auth/sessions/${sessionId}`);
-      toast.success("Session revoked");
+      toast.success(tr("a.349bf69a44"));
       setRevoking(null);
       void sessionsApi.refetch();
     } catch (err) {
-      toast.error("Could not revoke the session", err instanceof Error ? err.message : undefined);
+      toast.error(tr("a.3a198c6a1d"), err instanceof Error ? err.message : undefined);
     }
   }
 
   async function revokeAll() {
     try {
       await api.delete("/api/auth/sessions");
-      toast.success("Other sessions revoked");
+      toast.success(tr("a.611a32dc04"));
       setRevokeAllOpen(false);
       void sessionsApi.refetch();
     } catch (err) {
-      toast.error("Could not revoke sessions", err instanceof Error ? err.message : undefined);
+      toast.error(tr("a.05be794713"), err instanceof Error ? err.message : undefined);
     }
   }
 
@@ -145,7 +146,7 @@ export default function ProfilePage() {
     <>
       <PageHeader
         title="Profile"
-        description="Manage your personal data, security and sessions."
+        description={tr("a.36979b14dc")}
       />
 
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1fr_380px]">
@@ -188,26 +189,26 @@ export default function ProfilePage() {
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="flex flex-col gap-1.5">
-                <label className="text-[0.8125rem] font-medium">First name</label>
+                <label className="text-[0.8125rem] font-medium">{tr("a.20db0bfeec")}</label>
                 <Input value={profile.firstName} onChange={(e) => setProfile((p) => ({ ...p, firstName: e.target.value }))} />
               </div>
               <div className="flex flex-col gap-1.5">
-                <label className="text-[0.8125rem] font-medium">Last name</label>
+                <label className="text-[0.8125rem] font-medium">{tr("a.8d3f5eff9c")}</label>
                 <Input value={profile.lastName} onChange={(e) => setProfile((p) => ({ ...p, lastName: e.target.value }))} />
               </div>
               <div className="flex flex-col gap-1.5">
-                <label className="text-[0.8125rem] font-medium">Email</label>
+                <label className="text-[0.8125rem] font-medium">{tr("a.ce8ae9da5b")}</label>
                 <Input type="email" value={profile.email} onChange={(e) => setProfile((p) => ({ ...p, email: e.target.value }))} />
               </div>
               <div className="flex flex-col gap-1.5">
-                <label className="text-[0.8125rem] font-medium">Telegram chat ID</label>
+                <label className="text-[0.8125rem] font-medium">{tr("a.ffae2956d2")}</label>
                 <Input value={profile.telegramChatId} onChange={(e) => setProfile((p) => ({ ...p, telegramChatId: e.target.value }))} placeholder="Optional" />
               </div>
             </div>
 
             <div className="mt-5 flex items-center justify-between border-t border-border pt-4">
               <div>
-                <p className="text-[0.6875rem] font-medium uppercase tracking-wider text-text-tertiary">Registered</p>
+                <p className="text-[0.6875rem] font-medium uppercase tracking-wider text-text-tertiary">{tr("a.6205cf9436")}</p>
                 <p className="mt-0.5 text-[0.8125rem] text-text">{user ? formatDateTime(user.createdAt) : "—"}</p>
               </div>
               <Button loading={savingProfile} onClick={() => void saveProfile()}>
@@ -223,7 +224,7 @@ export default function ProfilePage() {
                 <KeyRound className="size-4.5 text-accent" strokeWidth={1.9} />
               </span>
               <div>
-                <p className="text-[0.9375rem] font-semibold text-text">Change password</p>
+                <p className="text-[0.9375rem] font-semibold text-text">{tr("a.0b39c5aca1")}</p>
                 <p className="mt-0.5 text-[0.8125rem] text-text-secondary">
                   Use at least 10 characters with letters and digits.
                 </p>
@@ -231,28 +232,27 @@ export default function ProfilePage() {
             </div>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
               <div className="flex flex-col gap-1.5">
-                <label className="text-[0.8125rem] font-medium">Current password</label>
+                <label className="text-[0.8125rem] font-medium">{tr("a.d9c2d86a66")}</label>
                 <Input type="password" value={pw.current} onChange={(e) => setPw((p) => ({ ...p, current: e.target.value }))} autoComplete="current-password" />
               </div>
               <div className="flex flex-col gap-1.5">
-                <label className="text-[0.8125rem] font-medium">New password</label>
+                <label className="text-[0.8125rem] font-medium">{tr("a.3544848f82")}</label>
                 <Input type="password" value={pw.next} onChange={(e) => setPw((p) => ({ ...p, next: e.target.value }))} autoComplete="new-password" />
               </div>
               <div className="flex flex-col gap-1.5">
-                <label className="text-[0.8125rem] font-medium">Repeat new password</label>
+                <label className="text-[0.8125rem] font-medium">{tr("a.c49e334a83")}</label>
                 <Input type="password" value={pw.confirm} onChange={(e) => setPw((p) => ({ ...p, confirm: e.target.value }))} autoComplete="new-password" />
               </div>
             </div>
             <div className="mt-4 flex justify-end">
               <Button loading={savingPw} disabled={!pw.current || !pw.next || !pw.confirm} onClick={() => void changePassword()}>
-                <ShieldCheck /> Change password
-              </Button>
+                <ShieldCheck />{tr("a.0b39c5aca1")}</Button>
             </div>
           </div>
 
           {/* Activity */}
           <div className="card p-6">
-            <p className="mb-4 text-[0.9375rem] font-semibold text-text">Recent activity</p>
+            <p className="mb-4 text-[0.9375rem] font-semibold text-text">{tr("a.f7ceab16b0")}</p>
             <div className="flex flex-col gap-2.5">
               {(activityApi.data?.rows ?? []).map((a) => (
                 <div key={a.id} className="flex items-start gap-2.5">
@@ -264,7 +264,7 @@ export default function ProfilePage() {
                 </div>
               ))}
               {(activityApi.data?.rows ?? []).length === 0 && (
-                <p className="py-4 text-center text-[0.8125rem] text-text-tertiary">No activity yet.</p>
+                <p className="py-4 text-center text-[0.8125rem] text-text-tertiary">{tr("a.9dde9f9b3a")}</p>
               )}
             </div>
           </div>
@@ -274,8 +274,8 @@ export default function ProfilePage() {
         <div className="card h-fit p-6">
           <div className="mb-4 flex items-center justify-between">
             <div>
-              <p className="text-[0.9375rem] font-semibold text-text">Active sessions</p>
-              <p className="mt-0.5 text-[0.75rem] text-text-secondary">Devices signed in to your account.</p>
+              <p className="text-[0.9375rem] font-semibold text-text">{tr("a.612ffae0b1")}</p>
+              <p className="mt-0.5 text-[0.75rem] text-text-secondary">{tr("a.751416b175")}</p>
             </div>
             <Button variant="ghost" size="sm" className="text-danger hover:bg-danger-soft" onClick={() => setRevokeAllOpen(true)}>
               <LogOut /> Revoke others
@@ -295,9 +295,9 @@ export default function ProfilePage() {
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2">
                         <p className="truncate text-[0.8125rem] font-medium text-text">
-                          {isMobile ? "Mobile device" : "Desktop browser"}
+                          {isMobile ? tr("a.96f30676c7") : tr("a.903aca26d1")}
                         </p>
-                        {s.current && <Badge variant="success">Current</Badge>}
+                        {s.current && <Badge variant="success">{tr("a.222a267cc5")}</Badge>}
                       </div>
                       <p className="mt-0.5 truncate text-[0.6875rem] text-text-tertiary">
                         {(s.userAgent ?? "").slice(0, 56)}…
@@ -310,7 +310,7 @@ export default function ProfilePage() {
                       <button
                         onClick={() => setRevoking(s)}
                         className="rounded-md p-1 text-text-tertiary hover:bg-danger-soft hover:text-danger"
-                        title="Revoke session"
+                        title={tr("a.9c15901c0b")}
                       >
                         <LogOut className="size-3.5" />
                       </button>
@@ -320,7 +320,7 @@ export default function ProfilePage() {
               );
             })}
             {(sessionsApi.data?.sessions ?? []).length === 0 && (
-              <p className="py-4 text-center text-[0.8125rem] text-text-tertiary">No active sessions.</p>
+              <p className="py-4 text-center text-[0.8125rem] text-text-tertiary">{tr("a.88d4838423")}</p>
             )}
           </div>
         </div>
@@ -329,9 +329,9 @@ export default function ProfilePage() {
       <ConfirmDialog
         open={revokeAllOpen}
         onOpenChange={setRevokeAllOpen}
-        title="Revoke all other sessions?"
-        description="All devices except this one will be signed out immediately."
-        confirmLabel="Revoke sessions"
+        title={tr("a.e51c5ddd2f")}
+        description={tr("a.1f499c29ba")}
+        confirmLabel={tr("a.5a08500e93")}
         destructive
         onConfirm={revokeAll}
       />
@@ -339,9 +339,9 @@ export default function ProfilePage() {
       <ConfirmDialog
         open={!!revoking}
         onOpenChange={(v) => !v && setRevoking(null)}
-        title="Revoke this session?"
-        description="The device will be signed out immediately."
-        confirmLabel="Revoke session"
+        title={tr("a.e75fb50736")}
+        description={tr("a.b2a8862605")}
+        confirmLabel={tr("a.9c15901c0b")}
         destructive
         onConfirm={async () => {
           if (revoking) await revokeSession(revoking.id);
