@@ -1,0 +1,38 @@
+import type { Metadata, Viewport } from "next";
+import { cookies } from "next/headers";
+import { ToastProvider } from "@/components/ui/toast";
+import { ThemeProvider } from "@/components/theme-provider";
+import "./globals.css";
+
+export const metadata: Metadata = {
+  title: { default: "Home Ritm", template: "%s · Home Ritm" },
+  description:
+    "Home Ritm — closed internal work platform for projects, kanban boards, site monitoring and knowledge base.",
+  applicationName: "Home Ritm",
+  robots: { index: false, follow: false },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f6f6f7" },
+    { media: "(prefers-color-scheme: dark)", color: "#0c0c0e" },
+  ],
+};
+
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const cookieStore = await cookies();
+  const cookieTheme = cookieStore.get("ritm_theme")?.value;
+  const theme = cookieTheme === "light" ? "light" : "dark";
+
+  return (
+    <html lang="en" className={theme === "dark" ? "dark" : "light"} suppressHydrationWarning>
+      <body className="min-h-screen antialiased">
+        <ThemeProvider initialTheme={theme}>
+          <ToastProvider>{children}</ToastProvider>
+        </ThemeProvider>
+      </body>
+    </html>
+  );
+}
