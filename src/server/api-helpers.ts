@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { ZodError } from "zod";
 import { ApiError } from "@/server/auth/guard";
+import { DatabaseConfigError } from "@/server/db";
 
 export function jsonOk<T>(data: T, init?: ResponseInit) {
   return NextResponse.json({ ok: true, data }, init);
@@ -14,6 +15,13 @@ export function jsonError(message: string, status = 400, extra?: Record<string, 
 export function handleApiError(err: unknown) {
   if (err instanceof ApiError) {
     return jsonError(err.message, err.status);
+  }
+  if (err instanceof DatabaseConfigError) {
+    console.error("[api] database configuration error:", err.message);
+    return jsonError(
+      "The server has no database connection. Set the DATABASE_URL environment variable (and run the setup) on the server.",
+      503
+    );
   }
   if (err instanceof ZodError) {
     const first = err.issues[0];

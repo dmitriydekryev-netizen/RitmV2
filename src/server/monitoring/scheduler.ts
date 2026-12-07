@@ -18,7 +18,9 @@ let timer: NodeJS.Timeout | null = null;
 let deadlineTimer: NodeJS.Timeout | null = null;
 let ticking = false;
 
-async function tick() {
+/** Runs all monitoring checks that are due (batch). Used by the interval
+ *  scheduler and by the Vercel Cron endpoint. */
+export async function runDueChecks() {
   if (ticking) return;
   ticking = true;
   try {
@@ -53,7 +55,8 @@ async function processMonitorSafe(monitor: Parameters<typeof processMonitor>[0])
   }
 }
 
-async function deadlineTick() {
+/** Deadline watcher: overdue / due-soon task notifications (batch). */
+export async function runDeadlineChecks() {
   try {
     const db = getDb();
     const now = new Date();
@@ -156,12 +159,18 @@ export function startScheduler() {
     console.log("[scheduler] disabled via MONITORING_SCHEDULER_ENABLED=false");
     return;
   }
+  // On Vercel (serverless) intervals die with the lambda — monitoring is
+  // driven by Vercel Cron instead (see /api/cron/monitoring + vercel.json).
+  if (process.env.VERCEL) {
+    console.log("[scheduler] running on Vercel — monitoring is driven by Vercel Cron (/api/cron/monitoring).");
+    return;
+  }
   started = true;
   console.log("[scheduler] Home Ritm background scheduler started (site monitoring + deadlines).");
-  timer = setInterval(tick, TICK_MS);
-  deadlineTimer = setInterval(deadlineTick, DEADLINE_TICK_MS);
-  void tick();
-  void deadlineTick();
+  timer = setInterval(() => void runDueChecks(), TICK_MS);
+  deadlineTimer = setInterval(() => void runDeadlineChecks(), DEADLINE_TICK_MS);
+  void runDueChecks();
+  void runDeadlineChecks();
   // Do not keep the process alive just for the scheduler timers.
   timer.unref?.();
   deadlineTimer.unref?.();

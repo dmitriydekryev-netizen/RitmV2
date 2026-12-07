@@ -5,7 +5,8 @@
  *   login: dekry  password: 12@Nanefi  (bcrypt-hashed, never stored in plain text)
  * Also provisions default app settings and the admin's user settings.
  *
- * Usage: npm run db:seed
+ * Usage: npm run db:seed   (works with any PostgreSQL via DATABASE_URL,
+ * including managed serverless providers — TLS is handled automatically)
  */
 try {
   process.loadEnvFile(".env");
@@ -15,8 +16,8 @@ try {
 
 import { eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/node-postgres";
-import { Pool } from "pg";
 import bcrypt from "bcryptjs";
+import { createAppPool } from "../src/server/db";
 import * as schema from "../src/server/db/schema";
 
 const {
@@ -28,12 +29,7 @@ const {
 } = schema;
 
 async function main() {
-  const connectionString = process.env.DATABASE_URL;
-  if (!connectionString) {
-    console.error("DATABASE_URL is not set.");
-    process.exit(1);
-  }
-  const pool = new Pool({ connectionString, max: 1 });
+  const pool = createAppPool();
   const db = drizzle(pool, { schema });
 
   const LOGIN = "dekry";
