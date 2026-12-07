@@ -25,6 +25,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
     settings: settings
       ? {
           theme: settings.theme,
+          language: settings.language,
           notifyTaskAssigned: settings.notifyTaskAssigned,
           notifyTaskComments: settings.notifyTaskComments,
           notifyDeadlines: settings.notifyDeadlines,

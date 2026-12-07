@@ -8,6 +8,7 @@ import { recordActivity } from "@/server/services/activity";
 
 const userSettingsSchema = z.object({
   theme: z.enum(["dark", "light"]).optional(),
+  language: z.enum(["en", "ru"]).optional(),
   notifyTaskAssigned: z.boolean().optional(),
   notifyTaskComments: z.boolean().optional(),
   notifyDeadlines: z.boolean().optional(),

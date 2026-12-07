@@ -12,6 +12,7 @@ import {
   ChevronDown,
   FolderKanban,
   Globe,
+  Languages,
   LayoutGrid,
   LogOut,
   Menu,
@@ -29,6 +30,7 @@ import { cn, formatRelative, initials } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useTheme } from "@/components/theme-provider";
+import { useLang } from "@/lib/i18n";
 import { useToast } from "@/components/ui/toast";
 import { api } from "@/lib/api";
 import type { MeDto, NotificationDto } from "@/lib/types";
@@ -40,17 +42,18 @@ interface HeaderProps {
 }
 
 const QUICK_ACTIONS = [
-  { href: "/projects?new=1", label: "New project", icon: FolderKanban },
-  { href: "/boards?new=1", label: "New board", icon: LayoutGrid },
-  { href: "/boards?newCard=1", label: "New task", icon: Zap },
-  { href: "/monitoring?new=1", label: "Add site to monitor", icon: Globe },
-  { href: "/wiki?new=1", label: "New wiki page", icon: BookOpen },
-  { href: "/team?invite=1", label: "Invite teammate", icon: UserPlus },
+  { href: "/projects?new=1", labelKey: "header.newProject", icon: FolderKanban },
+  { href: "/boards?new=1", labelKey: "header.newBoard", icon: LayoutGrid },
+  { href: "/boards?newCard=1", labelKey: "header.newTask", icon: Zap },
+  { href: "/monitoring?new=1", labelKey: "header.addSite", icon: Globe },
+  { href: "/wiki?new=1", labelKey: "header.newWikiPage", icon: BookOpen },
+  { href: "/team?invite=1", labelKey: "header.inviteTeammate", icon: UserPlus },
 ];
 
 export function Header({ me, onOpenMobileMenu }: HeaderProps) {
   const router = useRouter();
   const { theme, toggle } = useTheme();
+  const { t, lang, setLang } = useLang();
   const toast = useToast();
   const [searchOpen, setSearchOpen] = React.useState(false);
   const [notifOpen, setNotifOpen] = React.useState(false);
@@ -117,7 +120,7 @@ export function Header({ me, onOpenMobileMenu }: HeaderProps) {
     setUnread(0);
     try {
       await api.delete("/api/notifications");
-      toast.success("Notifications cleared");
+      toast.success(t("header.cleared"));
     } catch {
       /* silent */
     }
@@ -138,7 +141,7 @@ export function Header({ me, onOpenMobileMenu }: HeaderProps) {
       <button
         onClick={onOpenMobileMenu}
         className="rounded-lg p-2 text-text-secondary hover:bg-surface-2 hover:text-text md:hidden"
-        aria-label="Open menu"
+        aria-label={t("header.menu")}
       >
         <Menu className="size-5" />
       </button>
@@ -149,7 +152,7 @@ export function Header({ me, onOpenMobileMenu }: HeaderProps) {
         className="group flex h-9 w-full max-w-md items-center gap-2.5 rounded-[9px] border border-border bg-surface px-3 text-left text-[0.8125rem] text-text-tertiary transition-colors hover:border-border-strong hover:text-text-secondary"
       >
         <Search className="size-4 shrink-0" />
-        <span className="flex-1 truncate">Search projects, tasks, wiki…</span>
+        <span className="flex-1 truncate">{t("header.searchPlaceholder")}</span>
         <kbd className="hidden rounded-[5px] border border-border bg-surface-2 px-1.5 py-0.5 font-mono text-[0.625rem] text-text-tertiary sm:inline-block">
           ⌘K
         </kbd>
@@ -161,7 +164,7 @@ export function Header({ me, onOpenMobileMenu }: HeaderProps) {
       <div className="relative">
         <Button variant="primary" size="sm" onClick={() => setQuickOpen((v) => !v)} className="hidden sm:inline-flex">
           <Plus className="size-3.5" />
-          Create
+          {t("header.quickActions")}
           <ChevronDown className="size-3 opacity-70" />
         </Button>
         <Button
@@ -169,7 +172,7 @@ export function Header({ me, onOpenMobileMenu }: HeaderProps) {
           size="iconSm"
           onClick={() => setQuickOpen((v) => !v)}
           className="sm:hidden"
-          aria-label="Create"
+          aria-label={t("header.quickActions")}
         >
           <Plus className="size-4" />
         </Button>
@@ -192,7 +195,7 @@ export function Header({ me, onOpenMobileMenu }: HeaderProps) {
                     className="flex cursor-pointer items-center gap-2.5 rounded-[7px] px-2.5 py-2 text-[0.8125rem] text-text transition-colors hover:bg-surface-2"
                   >
                     <action.icon className="size-4 text-text-tertiary" strokeWidth={1.9} />
-                    {action.label}
+                    {t(action.labelKey)}
                   </Link>
                 ))}
               </motion.div>
@@ -201,13 +204,32 @@ export function Header({ me, onOpenMobileMenu }: HeaderProps) {
         </AnimatePresence>
       </div>
 
+      {/* Language toggle */}
+      <button
+        onClick={() => setLang(lang === "ru" ? "en" : "ru")}
+        className="flex items-center gap-1 rounded-lg px-2 py-2 text-text-secondary transition-colors hover:bg-surface-2 hover:text-text"
+        aria-label={t("header.changeLanguage")}
+        title={t("header.changeLanguage")}
+      >
+        <Languages className="size-4" />
+        <span className="text-[0.625rem] font-bold tracking-wider">{lang.toUpperCase()}</span>
+      </button>
+
       {/* Theme toggle */}
       <button
         onClick={toggle}
         className="rounded-lg p-2 text-text-secondary transition-colors hover:bg-surface-2 hover:text-text"
-        aria-label="Toggle theme"
+        aria-label={t("header.toggleTheme")}
       >
-        {theme === "dark" ? <Sun className="size-4.5" /> : <Moon className="size-4.5" />}
+        <motion.span
+          key={theme}
+          initial={{ rotate: -90, scale: 0.5, opacity: 0 }}
+          animate={{ rotate: 0, scale: 1, opacity: 1 }}
+          transition={{ duration: 0.28, ease: "easeOut" }}
+          className="block"
+        >
+          {theme === "dark" ? <Sun className="size-4.5" /> : <Moon className="size-4.5" />}
+        </motion.span>
       </button>
 
       {/* Notifications */}
@@ -215,7 +237,7 @@ export function Header({ me, onOpenMobileMenu }: HeaderProps) {
         <button
           onClick={() => setNotifOpen((v) => !v)}
           className="relative rounded-lg p-2 text-text-secondary transition-colors hover:bg-surface-2 hover:text-text"
-          aria-label="Notifications"
+          aria-label={t("header.notifications")}
         >
           <Bell className="size-4.5" />
           {unread > 0 && (
@@ -236,19 +258,19 @@ export function Header({ me, onOpenMobileMenu }: HeaderProps) {
                 className="absolute right-0 z-50 mt-2 w-[350px] max-w-[calc(100vw-2rem)] rounded-[12px] border border-border bg-surface shadow-[var(--shadow-lg)]"
               >
                 <div className="flex items-center justify-between border-b border-border px-4 py-3">
-                  <p className="text-[0.8125rem] font-semibold text-text">Notifications</p>
+                  <p className="text-[0.8125rem] font-semibold text-text">{t("header.notifications")}</p>
                   <div className="flex items-center gap-1">
                     <button
                       onClick={markAllRead}
                       className="rounded-md p-1.5 text-text-tertiary hover:bg-surface-2 hover:text-text"
-                      title="Mark all as read"
+                      title={t("header.markAllRead")}
                     >
                       <CheckCheck className="size-4" />
                     </button>
                     <button
                       onClick={clearAll}
                       className="rounded-md p-1.5 text-text-tertiary hover:bg-surface-2 hover:text-danger"
-                      title="Clear all"
+                      title={t("header.clearAll")}
                     >
                       <Trash2 className="size-4" />
                     </button>
@@ -258,7 +280,7 @@ export function Header({ me, onOpenMobileMenu }: HeaderProps) {
                   {notifications.length === 0 ? (
                     <div className="flex flex-col items-center gap-2 py-10 text-center">
                       <Bell className="size-8 text-text-tertiary" strokeWidth={1.4} />
-                      <p className="text-[0.8125rem] text-text-secondary">You are all caught up</p>
+                      <p className="text-[0.8125rem] text-text-secondary">{t("header.noNotifications")}</p>
                     </div>
                   ) : (
                     notifications.map((n) => (
@@ -308,7 +330,7 @@ export function Header({ me, onOpenMobileMenu }: HeaderProps) {
                   onClick={() => setNotifOpen(false)}
                   className="block border-t border-border px-4 py-2.5 text-center text-[0.75rem] font-medium text-accent hover:underline"
                 >
-                  View all notifications
+                  {t("common.viewAll")}
                 </Link>
               </motion.div>
             </>
@@ -350,14 +372,14 @@ export function Header({ me, onOpenMobileMenu }: HeaderProps) {
                     onClick={() => setMenuOpen(false)}
                     className="flex items-center gap-2.5 rounded-[7px] px-2.5 py-2 text-[0.8125rem] text-text hover:bg-surface-2"
                   >
-                    <UserRound className="size-4 text-text-tertiary" /> Profile
+                    <UserRound className="size-4 text-text-tertiary" /> {t("header.profile")}
                   </Link>
                   <Link
                     href="/settings"
                     onClick={() => setMenuOpen(false)}
                     className="flex items-center gap-2.5 rounded-[7px] px-2.5 py-2 text-[0.8125rem] text-text hover:bg-surface-2"
                   >
-                    <Settings className="size-4 text-text-tertiary" /> Settings
+                    <Settings className="size-4 text-text-tertiary" /> {t("common.settings")}
                   </Link>
                   <button
                     onClick={() => {
@@ -366,7 +388,7 @@ export function Header({ me, onOpenMobileMenu }: HeaderProps) {
                     }}
                     className="flex w-full items-center gap-2.5 rounded-[7px] px-2.5 py-2 text-left text-[0.8125rem] text-danger hover:bg-danger-soft"
                   >
-                    <LogOut className="size-4" /> Sign out
+                    <LogOut className="size-4" /> {t("header.logout")}
                   </button>
                 </div>
               </motion.div>
@@ -375,7 +397,7 @@ export function Header({ me, onOpenMobileMenu }: HeaderProps) {
         </AnimatePresence>
       </div>
 
-      <GlobalSearch open={searchOpen} onClose={() => setSearchOpen(false)} />
+      <GlobalSearch open={searchOpen} onClose={() => setSearchOpen(false)} me={me} />
     </header>
   );
 }
