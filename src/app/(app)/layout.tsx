@@ -1,10 +1,12 @@
 import { redirect } from "next/navigation";
 import { getAuthContext } from "@/server/auth/session";
 import { getModuleAccess, getUserSettings } from "@/server/auth/guard";
+import { kickBackgroundChecks } from "@/server/monitoring/kick";
 import { AppShell } from "@/components/layout/app-shell";
 import type { MeDto } from "@/lib/types";
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
+  kickBackgroundChecks();
   const ctx = await getAuthContext();
   if (!ctx) redirect("/login");
 
